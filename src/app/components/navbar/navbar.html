@@ -1,0 +1,37 @@
+
+<nav class="navbar">
+
+  <div class="nav-container">
+
+    <a href="#" class="brand" (click)="closeMenu()">
+      <span class="brand-name">SUPERGEN</span>
+      <span class="brand-subtitle">2020 INTERNATIONAL</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      (click)="toggleMenu()"
+      aria-label="Toggle navigation"
+      [attr.aria-expanded]="menuOpen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="nav-links" [class.active]="menuOpen">
+
+      <a href="#" (click)="closeMenu()">Home</a>
+
+      <a href="#about" (click)="closeMenu()">About Us</a>
+
+      <a href="#departments" (click)="closeMenu()">
+        Our Departments
+      </a>
+
+      <a href="#contact" (click)="closeMenu()">Contact Us</a>
+
+    </div>
+
+  </div>
+
+</nav>

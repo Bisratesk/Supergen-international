@@ -1,0 +1,149 @@
+import { Component } from '@angular/core';
+
+export type CorporateAccent = 'green' | 'yellow' | 'red';
+
+export interface Department {
+  code: string;
+  name: string;
+  description: string;
+  image: string;
+  accent: CorporateAccent;
+  focusAreas: string[];
+}
+
+export interface CorporateHighlight {
+  value: string;
+  label: string;
+  accent: CorporateAccent;
+}
+
+export interface CorporatePillar {
+  title: string;
+  description: string;
+  accent: CorporateAccent;
+}
+
+@Component({
+  selector: 'app-home',
+  standalone: true,
+  imports: [],
+  templateUrl: './home.html',
+  styleUrl: './home.css'
+})
+export class Home {
+  readonly highlights: CorporateHighlight[] = [
+    { value: '08', label: 'Specialised Departments', accent: 'green' },
+    { value: '360°', label: 'Integrated Sports Model', accent: 'yellow' },
+    { value: 'Global', label: 'Africa & World Reach', accent: 'red' },
+    { value: '100%', label: 'Performance & Integrity', accent: 'green' }
+  ];
+
+  readonly pillars: CorporatePillar[] = [
+    {
+      title: 'Talent & Career Pathways',
+      description: 'Structured scouting, academy development and trusted player representation.',
+      accent: 'green'
+    },
+    {
+      title: 'Club & Commercial Growth',
+      description: 'Operational advisory, sponsorship packaging and international partnerships.',
+      accent: 'yellow'
+    },
+    {
+      title: 'Technology & Sportswear',
+      description: 'Modern sports tech solutions paired with match-grade equipment and kits.',
+      accent: 'red'
+    },
+    {
+      title: 'Events & Competitions',
+      description: 'Professionally delivered friendly matches, tournaments and showcase tours.',
+      accent: 'green'
+    }
+  ];
+
+  readonly departments: Department[] = [
+    {
+      code: '01',
+      name: 'Football Management',
+      description: 'Professional football management, representation and career development.',
+      image: 'assets/images/football-management.jpg',
+      accent: 'green',
+      focusAreas: ['Player representation', 'Contract advisory', 'Career planning']
+    },
+    {
+      code: '02',
+      name: 'Academy & Scouting',
+      description: 'Discovering, developing and connecting emerging football talent.',
+      image: 'assets/images/academy-scouting.jpg',
+      accent: 'yellow',
+      focusAreas: ['Talent identification', 'Youth pathways', 'Assessment trials']
+    },
+    {
+      code: '03',
+      name: 'Club Services',
+      description: 'Supporting football clubs with professional services and development solutions.',
+      image: 'assets/images/club-services.jpg',
+      accent: 'red',
+      focusAreas: ['Club operations', 'Technical support', 'Strategic growth']
+    },
+    {
+      code: '04',
+      name: 'Sports Technology',
+      description: 'Using technology and innovation to improve sports operations.',
+      image: 'assets/images/sports-technology.jpg',
+      accent: 'green',
+      focusAreas: ['Performance data', 'Digital scouting', 'Match analysis']
+    },
+    {
+      code: '05',
+      name: 'Sportswear & Equipment',
+      description: 'Providing quality sportswear and equipment for athletes and clubs.',
+      image: 'assets/images/sportswear.jpg',
+      accent: 'yellow',
+      focusAreas: ['Team kits', 'Training gear', 'Match equipment']
+    },
+    {
+      code: '06',
+      name: 'Commercial & Sponsorship',
+      description: 'Building commercial partnerships and sponsorship opportunities.',
+      image: 'assets/images/commercial-sponsorship.jpg',
+      accent: 'red',
+      focusAreas: ['Brand partnerships', 'Rights activation', 'Commercial strategy']
+    },
+    {
+      code: '07',
+      name: 'International Relations',
+      description: 'Building international connections and partnerships across football.',
+      image: 'assets/images/international-relations.jpg',
+      accent: 'green',
+      focusAreas: ['Cross-border ties', 'Club exchanges', 'Global network']
+    },
+    {
+      code: '08',
+      name: 'Friendly Games, Events & Competitions',
+      description: 'Organising football matches, sporting events and competitions.',
+      image: 'assets/images/events-competitions.jpg',
+      accent: 'yellow',
+      focusAreas: ['Friendly tours', 'Tournaments', 'Event delivery']
+    }
+  ];
+
+  private readonly brokenImages = new Set<string>();
+  selectedDepartment: Department | null = null;
+
+  onImageError(departmentName: string): void {
+    this.brokenImages.add(departmentName);
+  }
+
+  hasImageError(departmentName: string): boolean {
+    return this.brokenImages.has(departmentName);
+  }
+
+  openDepartment(department: Department): void {
+    this.selectedDepartment = department;
+  }
+
+  closeDepartment(): void {
+    this.selectedDepartment = null;
+  }
+}

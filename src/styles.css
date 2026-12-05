@@ -1,1 +1,137 @@
-/* You can add global styles to this file, and also import other style files */
+/* SUPERGEN 2020 INTERNATIONAL Corporate Design Tokens & Shared Utilities */
+:root {
+  --sg-green: #16803c;
+  --sg-green-dark: #123b24;
+  --sg-green-deep: #153b25;
+  --sg-green-soft: #f4f9f5;
+  --sg-yellow: #f2c230;
+  --sg-yellow-deep: #e5b923;
+  --sg-red: #bd2626;
+  --sg-red-dark: #991b1b;
+  --sg-white: #ffffff;
+  --sg-text: #1c2b22;
+  --sg-muted: #5c6b62;
+  --sg-border: #e2ebe4;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--sg-text);
+  background: var(--sg-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+.section-shell {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.bg-green { background: var(--sg-green); }
+.bg-yellow { background: var(--sg-yellow); }
+.bg-red { background: var(--sg-red); }
+
+.corporate-ribbon {
+  display: grid;
+  grid-template-columns: 3fr 2fr 1.5fr 1fr;
+  height: 5px;
+}
+
+.ribbon-green { background: var(--sg-green); }
+.ribbon-yellow { background: var(--sg-yellow); }
+.ribbon-red { background: var(--sg-red); }
+.ribbon-white { background: var(--sg-white); }
+
+.panel-stripe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.tricolour-line {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr;
+  width: 92px;
+  height: 4px;
+  margin-bottom: 22px;
+}
+
+.center-line { margin: 0 auto 24px; }
+
+.section-label {
+  display: inline-block;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 2.8px;
+}
+
+.label-green { color: var(--sg-green); }
+.label-red { color: var(--sg-red); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover { transform: translateY(-2px); }
+.btn-yellow { background: var(--sg-yellow); color: var(--sg-green-dark); }
+.btn-yellow:hover { background: var(--sg-white); }
+.btn-red { background: var(--sg-red); color: var(--sg-white); }
+.btn-red:hover { background: var(--sg-red-dark); }
+.btn-green { background: var(--sg-green); color: var(--sg-white); }
+.btn-green:hover { background: var(--sg-green-dark); }
+.btn-outline-red { background: var(--sg-white); color: var(--sg-red); border-color: var(--sg-red); }
+.btn-outline-red:hover { background: var(--sg-red); color: var(--sg-white); }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 59, 36, 0.68);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 2000;
+}
+
+.modal-card {
+  position: relative;
+  background: var(--sg-white);
+  border-radius: 12px;
+  max-width: 480px;
+  width: 100%;
+  padding: 28px;
+  overflow: hidden;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.25);
+}
+
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+.modal-code { color: var(--sg-red); font-size: 12px; font-weight: 800; letter-spacing: 2px; }
+.modal-close { background: none; border: none; font-size: 24px; line-height: 1; cursor: pointer; color: var(--sg-muted); }
+.modal-card h3 { margin: 10px 0; color: var(--sg-green-deep); font-size: 23px; }
+.modal-card p { margin: 0 0 16px; color: var(--sg-muted); line-height: 1.65; }
+.focus-list { margin: 0 0 22px; padding-left: 18px; color: var(--sg-text); line-height: 1.8; }
+.modal-actions { display: flex; gap: 12px; flex-wrap: wrap; }

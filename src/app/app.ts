@@ -1,12 +1,18 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+
+import { Component } from '@angular/core';
+import { Home } from './pages/home/home';
+import { Navbar } from './components/navbar/navbar';
+import { Footer } from './components/footer/footer';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
+  standalone: true,
+  imports: [Home, Navbar, Footer],
+  template: `
+    <app-navbar></app-navbar>
+    <app-home></app-home>
+    <app-footer></app-footer>
+  `,
+  styleUrl: './app.css'
 })
-export class App {
-  protected readonly title = signal('supergen-international');
-}
+export class App {}

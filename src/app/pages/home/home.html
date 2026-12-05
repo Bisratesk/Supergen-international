@@ -1,0 +1,216 @@
+<main class="home-page">
+
+  <!-- Corporate Tri-Colour Bar -->
+  <div class="corporate-ribbon" aria-hidden="true">
+    <span class="ribbon-green"></span>
+    <span class="ribbon-yellow"></span>
+    <span class="ribbon-red"></span>
+    <span class="ribbon-white"></span>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-container">
+
+      <div class="hero-copy">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          SUPERGEN 2020 INTERNATIONAL
+        </div>
+
+        <h1>
+          Elevating Football &amp; Sports
+          <span>Across Africa and the World</span>
+        </h1>
+
+        <p class="hero-lead">
+          Delivering integrated football management, youth development, sports
+          technology, commercial partnerships, and international competitions
+          with precision and integrity.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#departments" class="btn btn-yellow">Explore Departments</a>
+          <a href="#contact" class="btn btn-red">Partner With Us</a>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="SUPERGEN Highlights">
+        <div class="panel-stripe" aria-hidden="true">
+          <span class="bg-green"></span>
+          <span class="bg-yellow"></span>
+          <span class="bg-red"></span>
+        </div>
+
+        <p class="panel-eyebrow">INTEGRATED SPORTS GROUP</p>
+        <h2>Built for Talent, Clubs &amp; Global Partners</h2>
+
+        <div class="highlights-grid">
+          @for (item of highlights; track item.label) {
+            <div class="highlight-item" [class]="'highlight-item accent-' + item.accent">
+              <strong>{{ item.value }}</strong>
+              <span>{{ item.label }}</span>
+            </div>
+          }
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section" id="about">
+    <div class="section-shell about-grid">
+
+      <div class="about-copy">
+        <span class="section-label label-red">WHO WE ARE</span>
+        <h2>Connecting Talent, Clubs &amp; Global Opportunity</h2>
+        <div class="tricolour-line" aria-hidden="true">
+          <span class="bg-green"></span>
+          <span class="bg-yellow"></span>
+          <span class="bg-red"></span>
+        </div>
+
+        <p>
+          SUPERGEN 2020 INTERNATIONAL unites specialised football and sports
+          disciplines under one roof to create sustainable pathways for players,
+          clubs, brands, and federations.
+        </p>
+
+        <p>
+          Guided by our green, yellow, red, and white identity — representing
+          growth, ambition, passion, and integrity — our teams collaborate
+          across borders to raise standards on and off the pitch.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        @for (pillar of pillars; track pillar.title) {
+          <article class="pillar-card" [class]="'pillar-card accent-' + pillar.accent">
+            <h3>{{ pillar.title }}</h3>
+            <p>{{ pillar.description }}</p>
+          </article>
+        }
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Departments Section -->
+  <section class="departments-section" id="departments">
+    <div class="section-shell">
+
+      <div class="section-heading">
+        <span class="section-label label-green">WHAT WE DO</span>
+        <h2>OUR DEPARTMENTS</h2>
+        <div class="tricolour-line center-line" aria-hidden="true">
+          <span class="bg-green"></span>
+          <span class="bg-yellow"></span>
+          <span class="bg-red"></span>
+        </div>
+
+        <p>
+          Through our eight specialised departments, SUPERGEN 2020 INTERNATIONAL
+          delivers integrated football management, sports development,
+          technology, commercial and international services.
+        </p>
+
+        <p>
+          Our departments work together to connect talent, clubs, businesses
+          and sports organisations across Africa and the world.
+        </p>
+      </div>
+
+      <div class="departments-grid">
+        @for (department of departments; track department.name) {
+          <article class="department-card" [class]="'department-card card-' + department.accent">
+
+            <div class="department-image" [class]="'department-image fallback-' + department.accent">
+              @if (!hasImageError(department.name)) {
+                <img
+                  [src]="department.image"
+                  [alt]="department.name"
+                  (error)="onImageError(department.name)"
+                >
+              } @else {
+                <div class="image-fallback" aria-hidden="true">
+                  <span class="fallback-code">{{ department.code }}</span>
+                  <span class="fallback-tag">SUPERGEN</span>
+                </div>
+              }
+              <span class="dept-badge">{{ department.code }}</span>
+            </div>
+
+            <div class="department-content">
+              <h3>{{ department.name }}</h3>
+              <p>{{ department.description }}</p>
+
+              <button
+                type="button"
+                class="learn-more"
+                (click)="openDepartment(department)"
+              >
+                Learn More <span>→</span>
+              </button>
+            </div>
+
+          </article>
+        }
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Partnership CTA Banner -->
+  <section class="cta-section">
+    <div class="section-shell">
+      <div class="cta-banner">
+        <div class="cta-copy">
+          <span class="cta-tag">GLOBAL COLLABORATION</span>
+          <h2>Ready to Work With SUPERGEN 2020 INTERNATIONAL?</h2>
+          <p>
+            Connect with our specialists in player management, scouting, club
+            services, sportswear, technology, and international events.
+          </p>
+        </div>
+
+        <div class="cta-actions">
+          <a href="#contact" class="btn btn-yellow">Contact Our Team →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Department Quick-View Modal -->
+  @if (selectedDepartment; as dept) {
+    <div class="modal-backdrop" (click)="closeDepartment()" role="dialog" aria-modal="true" [attr.aria-label]="dept.name">
+      <div class="modal-card" (click)="$event.stopPropagation()">
+        <div class="panel-stripe" aria-hidden="true">
+          <span class="bg-green"></span>
+          <span class="bg-yellow"></span>
+          <span class="bg-red"></span>
+        </div>
+
+        <div class="modal-header">
+          <span class="modal-code">DEPARTMENT {{ dept.code }}</span>
+          <button type="button" class="modal-close" (click)="closeDepartment()" aria-label="Close">×</button>
+        </div>
+
+        <h3>{{ dept.name }}</h3>
+        <p>{{ dept.description }}</p>
+
+        <ul class="focus-list">
+          @for (area of dept.focusAreas; track area) {
+            <li>{{ area }}</li>
+          }
+        </ul>
+
+        <div class="modal-actions">
+          <a href="#contact" class="btn btn-green" (click)="closeDepartment()">Enquire Now</a>
+          <button type="button" class="btn btn-outline-red" (click)="closeDepartment()">Close</button>
+        </div>
+      </div>
+    </div>
+  }
+
+</main>
