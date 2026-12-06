@@ -37,8 +37,22 @@
         </p>
 
         <div class="hero-actions hero-anim-4">
-          <a href="#departments" class="btn btn-yellow">Explore Departments</a>
-          <a href="#contact" class="btn btn-red">Partner With Us</a>
+          <a href="#departments" class="btn btn-football">
+            <span class="ball-badge" aria-hidden="true">
+              <svg class="football-svg" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" fill="#ffffff" stroke="#123b24" stroke-width="1.5"/>
+                <path d="M12 7.2L15.8 10L14.3 14.5H9.7L8.2 10L12 7.2Z" fill="#123b24"/>
+                <path d="M12 2V7.2M21.5 9L15.8 10M18 20L14.3 14.5M6 20L9.7 14.5M2.5 9L8.2 10" stroke="#123b24" stroke-width="1.3" stroke-linecap="round"/>
+                <circle cx="12" cy="11.2" r="1.4" fill="#bd2626"/>
+              </svg>
+            </span>
+            Explore Departments
+            <span class="btn-icon" aria-hidden="true">→</span>
+          </a>
+          <a href="#contact" class="btn btn-football-red">
+            Partner With Us
+            <span class="btn-icon" aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
 
@@ -49,7 +63,10 @@
           <span class="bg-red"></span>
         </div>
 
-        <p class="panel-eyebrow">INTEGRATED SPORTS GROUP</p>
+        <div class="panel-top">
+          <p class="panel-eyebrow">INTEGRATED SPORTS GROUP</p>
+          <span class="panel-chip">2020 · GLOBAL</span>
+        </div>
         <h2>Built for Talent, Clubs &amp; Global Partners</h2>
 
         <div class="highlights-grid">
@@ -98,6 +115,10 @@
             [class]="'pillar-card reveal accent-' + pillar.accent"
             [style.--reveal-delay]="(i * 90) + 'ms'"
           >
+            <div class="pillar-head">
+              <span class="pillar-num">{{ pillar.code }}</span>
+              <span class="pillar-line" aria-hidden="true"></span>
+            </div>
             <h3>{{ pillar.title }}</h3>
             <p>{{ pillar.description }}</p>
           </article>
@@ -153,6 +174,8 @@
                   <span class="fallback-tag">SUPERGEN</span>
                 </div>
               }
+              <div class="image-vignette" aria-hidden="true"></div>
+              <span class="dept-cat">{{ department.category }}</span>
               <span class="dept-badge">{{ department.code }}</span>
             </div>
 
@@ -160,13 +183,22 @@
               <h3>{{ department.name }}</h3>
               <p>{{ department.description }}</p>
 
-              <button
-                type="button"
-                class="learn-more"
-                (click)="openDepartment(department)"
-              >
-                Learn More <span>→</span>
-              </button>
+              <div class="focus-chips" aria-label="Focus areas">
+                @for (area of department.focusAreas.slice(0, 2); track area) {
+                  <span>{{ area }}</span>
+                }
+              </div>
+
+              <div class="card-footer">
+                <button
+                  type="button"
+                  class="learn-more"
+                  (click)="openDepartment(department)"
+                >
+                  <span>Explore Division</span>
+                  <span class="arrow-circle" aria-hidden="true">→</span>
+                </button>
+              </div>
             </div>
 
           </article>
@@ -190,7 +222,18 @@
         </div>
 
         <div class="cta-actions">
-          <a href="#contact" class="btn btn-yellow">Contact Our Team →</a>
+          <a href="#contact" class="btn btn-football">
+            <span class="ball-badge" aria-hidden="true">
+              <svg class="football-svg" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" fill="#ffffff" stroke="#123b24" stroke-width="1.5"/>
+                <path d="M12 7.2L15.8 10L14.3 14.5H9.7L8.2 10L12 7.2Z" fill="#123b24"/>
+                <path d="M12 2V7.2M21.5 9L15.8 10M18 20L14.3 14.5M6 20L9.7 14.5M2.5 9L8.2 10" stroke="#123b24" stroke-width="1.3" stroke-linecap="round"/>
+                <circle cx="12" cy="11.2" r="1.4" fill="#bd2626"/>
+              </svg>
+            </span>
+            Contact Our Team
+            <span class="btn-icon" aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </div>
@@ -221,7 +264,10 @@
         </ul>
 
         <div class="modal-actions">
-          <a href="#contact" class="btn btn-green" (click)="closeDepartment()">Enquire Now</a>
+          <a href="#contact" class="btn btn-green" (click)="closeDepartment()">
+            Enquire Now
+            <span class="btn-icon" aria-hidden="true">→</span>
+          </a>
           <button type="button" class="btn btn-outline-red" (click)="closeDepartment()">Close</button>
         </div>
       </div>

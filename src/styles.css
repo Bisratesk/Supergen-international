@@ -1,4 +1,4 @@
-/* SUPERGEN 2020 INTERNATIONAL Corporate Design Tokens, Animations & Shared Utilities */
+/* SUPERGEN 2020 INTERNATIONAL Corporate Design Tokens, Animations & Shared UI */
 :root {
   --sg-green: #16803c;
   --sg-green-dark: #123b24;
@@ -11,7 +11,7 @@
   --sg-white: #ffffff;
   --sg-text: #1c2b22;
   --sg-muted: #5c6b62;
-  --sg-border: #e2ebe4;
+  --sg-border: #dfeae1;
 }
 
 *,
@@ -44,7 +44,7 @@ body {
 .corporate-ribbon {
   display: grid;
   grid-template-columns: 3fr 2fr 1.5fr 1fr;
-  height: 5px;
+  height: 4px;
 }
 
 .ribbon-green { background: var(--sg-green); }
@@ -65,46 +65,194 @@ body {
 .tricolour-line {
   display: grid;
   grid-template-columns: 2fr 1.5fr 1fr;
-  width: 92px;
+  width: 96px;
   height: 4px;
   margin-bottom: 22px;
+  border-radius: 2px;
+  overflow: hidden;
 }
 
 .center-line { margin: 0 auto 24px; }
 
 .section-label {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-weight: 800;
-  font-size: 12px;
-  letter-spacing: 2.8px;
+  font-size: 11.5px;
+  letter-spacing: 2.6px;
+  padding: 5px 12px;
+  border-radius: 999px;
 }
 
-.label-green { color: var(--sg-green); }
-.label-red { color: var(--sg-red); }
+.label-green { color: var(--sg-green-dark); background: rgba(22, 128, 60, 0.1); }
+.label-red { color: var(--sg-red); background: rgba(189, 38, 38, 0.08); }
 
+/* Executive Layered Buttons with Sheen & Arrow Motion */
 .btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 13px 24px;
-  border-radius: 8px;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 10px;
   font-size: 14px;
   font-weight: 700;
+  letter-spacing: 0.3px;
   text-decoration: none;
-  border: 2px solid transparent;
+  border: 1.5px solid transparent;
   cursor: pointer;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
-.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.16); }
-.btn-yellow { background: var(--sg-yellow); color: var(--sg-green-dark); }
-.btn-yellow:hover { background: var(--sg-white); }
-.btn-red { background: var(--sg-red); color: var(--sg-white); }
-.btn-red:hover { background: var(--sg-red-dark); }
-.btn-green { background: var(--sg-green); color: var(--sg-white); }
-.btn-green:hover { background: var(--sg-green-dark); }
-.btn-outline-red { background: var(--sg-white); color: var(--sg-red); border-color: var(--sg-red); }
-.btn-outline-red:hover { background: var(--sg-red); color: var(--sg-white); }
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.36) 50%, transparent 80%);
+  transition: left 0.55s ease;
+}
+
+.btn:hover::after { left: 135%; }
+.btn:hover { transform: translateY(-3px); }
+.btn:active { transform: translateY(0); }
+.btn:focus-visible { outline: 3px solid var(--sg-yellow); outline-offset: 2px; }
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
+}
+
+.btn:hover .btn-icon { transform: translateX(4px); }
+
+.btn-yellow {
+  background: linear-gradient(135deg, #f7cf46 0%, var(--sg-yellow-deep) 100%);
+  color: var(--sg-green-dark);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 10px 24px rgba(242, 194, 48, 0.28), inset 0 -2px 0 rgba(18, 59, 36, 0.18);
+}
+
+.btn-yellow:hover {
+  background: linear-gradient(135deg, #ffffff 0%, #f7f4e8 100%);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
+}
+
+.btn-red {
+  background: linear-gradient(135deg, #d12d2d 0%, var(--sg-red-dark) 100%);
+  color: var(--sg-white);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 24px rgba(189, 38, 38, 0.34), inset 0 -2px 0 rgba(0, 0, 0, 0.22);
+}
+
+.btn-red:hover {
+  background: linear-gradient(135deg, #df3636 0%, #8a1616 100%);
+  box-shadow: 0 14px 28px rgba(189, 38, 38, 0.44);
+}
+
+.btn-green {
+  background: linear-gradient(135deg, #1b9447 0%, var(--sg-green-dark) 100%);
+  color: var(--sg-white);
+  box-shadow: 0 10px 22px rgba(22, 128, 60, 0.26), inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+}
+
+.btn-green:hover {
+  background: linear-gradient(135deg, var(--sg-green) 0%, #0d2c1b 100%);
+  box-shadow: 0 14px 26px rgba(18, 59, 36, 0.32);
+}
+
+.btn-outline-red {
+  background: var(--sg-white);
+  color: var(--sg-red);
+  border-color: rgba(189, 38, 38, 0.45);
+}
+
+.btn-outline-red:hover {
+  background: var(--sg-red);
+  color: var(--sg-white);
+  border-color: var(--sg-red);
+  box-shadow: 0 10px 22px rgba(189, 38, 38, 0.24);
+}
+
+/* Signature Football-Structured Client CTA Buttons (Selective Use) */
+.btn-football {
+  border-radius: 999px;
+  padding: 9px 22px 9px 10px;
+  background-image:
+    repeating-linear-gradient(-45deg, transparent 0 11px, rgba(22, 128, 60, 0.06) 11px 22px),
+    linear-gradient(135deg, #f8d34c 0%, var(--sg-yellow-deep) 100%);
+  color: var(--sg-green-dark);
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.26), inset 0 -2px 0 rgba(18, 59, 36, 0.22);
+}
+
+.btn-football::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 999px;
+  border: 1px dashed rgba(18, 59, 36, 0.28);
+  pointer-events: none;
+}
+
+.btn-football:hover {
+  background-image:
+    repeating-linear-gradient(-45deg, transparent 0 11px, rgba(22, 128, 60, 0.05) 11px 22px),
+    linear-gradient(135deg, #ffffff 0%, #f9f3d9 100%);
+  border-color: var(--sg-yellow);
+  box-shadow: 0 16px 32px rgba(242, 194, 48, 0.34);
+}
+
+.ball-badge {
+  position: relative;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--sg-green-dark);
+  border: 1.5px solid var(--sg-yellow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(18, 59, 36, 0.3);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+}
+
+.football-svg { width: 20px; height: 20px; display: block; }
+.btn-football:hover .ball-badge { transform: rotate(180deg) scale(1.06); background: var(--sg-green); }
+
+.btn-football-red {
+  border-radius: 18px 4px 18px 4px;
+  padding: 13px 26px 13px 22px;
+  background-image:
+    repeating-linear-gradient(135deg, transparent 0 14px, rgba(255, 255, 255, 0.05) 14px 28px),
+    linear-gradient(135deg, #d62f2f 0%, var(--sg-red-dark) 100%);
+  color: var(--sg-white);
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  box-shadow: inset 6px 0 0 var(--sg-yellow), 0 12px 28px rgba(189, 38, 38, 0.38);
+}
+
+.btn-football-red::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 14px 2px 14px 2px;
+  border: 1px dashed rgba(242, 194, 48, 0.45);
+  pointer-events: none;
+}
+
+.btn-football-red:hover {
+  background-image:
+    repeating-linear-gradient(135deg, transparent 0 14px, rgba(255, 255, 255, 0.07) 14px 28px),
+    linear-gradient(135deg, #e23838 0%, #861414 100%);
+  box-shadow: inset 6px 0 0 var(--sg-white), 0 16px 34px rgba(189, 38, 38, 0.48);
+}
 
 /* Keyframes & Scroll Reveal Animations */
 @keyframes heroDrift {
@@ -118,14 +266,8 @@ body {
 }
 
 @keyframes fadeSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes pulseRing {
@@ -154,8 +296,8 @@ body {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(18, 59, 36, 0.7);
-  backdrop-filter: blur(4px);
+  background: rgba(18, 59, 36, 0.72);
+  backdrop-filter: blur(5px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -166,21 +308,33 @@ body {
 .modal-card {
   position: relative;
   background: var(--sg-white);
-  border-radius: 12px;
-  max-width: 480px;
+  border-radius: 14px;
+  max-width: 490px;
   width: 100%;
-  padding: 28px;
+  padding: 30px;
   overflow: hidden;
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.28);
   animation: modalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .modal-header { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
 .modal-code { color: var(--sg-red); font-size: 12px; font-weight: 800; letter-spacing: 2px; }
-.modal-close { background: none; border: none; font-size: 24px; line-height: 1; cursor: pointer; color: var(--sg-muted); }
-.modal-card h3 { margin: 10px 0; color: var(--sg-green-deep); font-size: 23px; }
+.modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--sg-green-soft);
+  border: 1px solid var(--sg-border);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--sg-green-dark);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.modal-close:hover { background: var(--sg-red); color: var(--sg-white); border-color: var(--sg-red); }
+.modal-card h3 { margin: 12px 0 8px; color: var(--sg-green-deep); font-size: 23px; }
 .modal-card p { margin: 0 0 16px; color: var(--sg-muted); line-height: 1.65; }
-.focus-list { margin: 0 0 22px; padding-left: 18px; color: var(--sg-text); line-height: 1.8; }
+.focus-list { margin: 0 0 24px; padding-left: 18px; color: var(--sg-text); line-height: 1.8; }
 .modal-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
 @media (prefers-reduced-motion: reduce) {

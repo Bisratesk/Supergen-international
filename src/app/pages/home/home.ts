@@ -5,6 +5,7 @@ export type CorporateAccent = 'green' | 'yellow' | 'red';
 
 export interface Department {
   code: string;
+  category: string;
   name: string;
   description: string;
   image: string;
@@ -19,6 +20,7 @@ export interface CorporateHighlight {
 }
 
 export interface CorporatePillar {
+  code: string;
   title: string;
   description: string;
   accent: CorporateAccent;
@@ -45,21 +47,25 @@ export class Home implements AfterViewInit, OnDestroy {
 
   readonly pillars: CorporatePillar[] = [
     {
+      code: '01',
       title: 'Talent & Career Pathways',
       description: 'Structured scouting, academy development and trusted player representation.',
       accent: 'green'
     },
     {
+      code: '02',
       title: 'Club & Commercial Growth',
       description: 'Operational advisory, sponsorship packaging and international partnerships.',
       accent: 'yellow'
     },
     {
+      code: '03',
       title: 'Technology & Sportswear',
       description: 'Modern sports tech solutions paired with match-grade equipment and kits.',
       accent: 'red'
     },
     {
+      code: '04',
       title: 'Events & Competitions',
       description: 'Professionally delivered friendly matches, tournaments and showcase tours.',
       accent: 'green'
@@ -69,6 +75,7 @@ export class Home implements AfterViewInit, OnDestroy {
   readonly departments: Department[] = [
     {
       code: '01',
+      category: 'MANAGEMENT',
       name: 'Football Management',
       description: 'Professional football management, representation and career development.',
       image: 'assets/images/football-management.jpg',
@@ -77,6 +84,7 @@ export class Home implements AfterViewInit, OnDestroy {
     },
     {
       code: '02',
+      category: 'TALENT',
       name: 'Academy & Scouting',
       description: 'Discovering, developing and connecting emerging football talent.',
       image: 'assets/images/academy-scouting.jpg',
@@ -85,6 +93,7 @@ export class Home implements AfterViewInit, OnDestroy {
     },
     {
       code: '03',
+      category: 'CLUB OPS',
       name: 'Club Services',
       description: 'Supporting football clubs with professional services and development solutions.',
       image: 'assets/images/club-services.jpg',
@@ -93,6 +102,7 @@ export class Home implements AfterViewInit, OnDestroy {
     },
     {
       code: '04',
+      category: 'INNOVATION',
       name: 'Sports Technology',
       description: 'Using technology and innovation to improve sports operations.',
       image: 'assets/images/sports-technology.jpg',
@@ -101,6 +111,7 @@ export class Home implements AfterViewInit, OnDestroy {
     },
     {
       code: '05',
+      category: 'APPAREL',
       name: 'Sportswear & Equipment',
       description: 'Providing quality sportswear and equipment for athletes and clubs.',
       image: 'assets/images/sportswear.jpg',
@@ -109,6 +120,7 @@ export class Home implements AfterViewInit, OnDestroy {
     },
     {
       code: '06',
+      category: 'COMMERCIAL',
       name: 'Commercial & Sponsorship',
       description: 'Building commercial partnerships and sponsorship opportunities.',
       image: 'assets/images/commercial-sponsorship.jpg',
@@ -117,6 +129,7 @@ export class Home implements AfterViewInit, OnDestroy {
     },
     {
       code: '07',
+      category: 'GLOBAL',
       name: 'International Relations',
       description: 'Building international connections and partnerships across football.',
       image: 'assets/images/international-relations.jpg',
@@ -125,6 +138,7 @@ export class Home implements AfterViewInit, OnDestroy {
     },
     {
       code: '08',
+      category: 'EVENTS',
       name: 'Friendly Games, Events & Competitions',
       description: 'Organising football matches, sporting events and competitions.',
       image: 'assets/images/events-competitions.jpg',
