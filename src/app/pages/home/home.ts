@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { AfterViewInit, Component, ElementRef, OnDestroy, PLATFORM_ID, inject, signal } from '@angular/core';
 
 export type CorporateAccent = 'green' | 'yellow' | 'red';
 
@@ -30,7 +31,11 @@ export interface CorporatePillar {
   templateUrl: './home.html',
   styleUrl: './home.css'
 })
-export class Home {
+export class Home implements AfterViewInit, OnDestroy {
+  private readonly hostRef = inject(ElementRef<HTMLElement>);
+  private readonly platformId = inject(PLATFORM_ID);
+  private observer: IntersectionObserver | null = null;
+
   readonly highlights: CorporateHighlight[] = [
     { value: '08', label: 'Specialised Departments', accent: 'green' },
     { value: '360°', label: 'Integrated Sports Model', accent: 'yellow' },
@@ -128,22 +133,57 @@ export class Home {
     }
   ];
 
-  private readonly brokenImages = new Set<string>();
-  selectedDepartment: Department | null = null;
+  private readonly brokenImages = signal<ReadonlySet<string>>(new Set());
+  readonly selectedDepartment = signal<Department | null>(null);
+  readonly revealEnabled = signal(false);
+
+  ngAfterViewInit(): void {
+    if (!isPlatformBrowser(this.platformId) || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    const targets = this.hostRef.nativeElement.querySelectorAll('.reveal') as NodeListOf<Element>;
+    if (!targets.length) {
+      return;
+    }
+
+    this.revealEnabled.set(true);
+    this.observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            this.observer?.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    targets.forEach((el: Element) => this.observer?.observe(el));
+  }
+
+  ngOnDestroy(): void {
+    this.observer?.disconnect();
+  }
 
   onImageError(departmentName: string): void {
-    this.brokenImages.add(departmentName);
+    this.brokenImages.update((current) => {
+      const next = new Set(current);
+      next.add(departmentName);
+      return next;
+    });
   }
 
   hasImageError(departmentName: string): boolean {
-    return this.brokenImages.has(departmentName);
+    return this.brokenImages().has(departmentName);
   }
 
   openDepartment(department: Department): void {
-    this.selectedDepartment = department;
+    this.selectedDepartment.set(department);
   }
 
   closeDepartment(): void {
-    this.selectedDepartment = null;
+    this.selectedDepartment.set(null);
   }
 }

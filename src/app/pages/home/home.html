@@ -1,4 +1,4 @@
-<main class="home-page">
+<main class="home-page" [class.reveal-enabled]="revealEnabled()">
 
   <!-- Corporate Tri-Colour Bar -->
   <div class="corporate-ribbon" aria-hidden="true">
@@ -8,34 +8,41 @@
     <span class="ribbon-white"></span>
   </div>
 
-  <!-- Hero Section -->
+  <!-- Hero Section with Classy Blurred Football Backdrop -->
   <section class="hero-section">
+    <div class="hero-backdrop" aria-hidden="true">
+      <img src="hero-football.jpg" alt="" class="hero-bg-img">
+      <div class="hero-scrim"></div>
+      <span class="hero-orb orb-yellow"></span>
+      <span class="hero-orb orb-red"></span>
+    </div>
+
     <div class="hero-container">
 
       <div class="hero-copy">
-        <div class="hero-badge">
+        <div class="hero-badge hero-anim-1">
           <span class="badge-dot"></span>
           SUPERGEN 2020 INTERNATIONAL
         </div>
 
-        <h1>
+        <h1 class="hero-anim-2">
           Elevating Football &amp; Sports
           <span>Across Africa and the World</span>
         </h1>
 
-        <p class="hero-lead">
+        <p class="hero-lead hero-anim-3">
           Delivering integrated football management, youth development, sports
           technology, commercial partnerships, and international competitions
           with precision and integrity.
         </p>
 
-        <div class="hero-actions">
+        <div class="hero-actions hero-anim-4">
           <a href="#departments" class="btn btn-yellow">Explore Departments</a>
           <a href="#contact" class="btn btn-red">Partner With Us</a>
         </div>
       </div>
 
-      <aside class="hero-panel" aria-label="SUPERGEN Highlights">
+      <aside class="hero-panel hero-anim-panel" aria-label="SUPERGEN Highlights">
         <div class="panel-stripe" aria-hidden="true">
           <span class="bg-green"></span>
           <span class="bg-yellow"></span>
@@ -62,7 +69,7 @@
   <section class="about-section" id="about">
     <div class="section-shell about-grid">
 
-      <div class="about-copy">
+      <div class="about-copy reveal">
         <span class="section-label label-red">WHO WE ARE</span>
         <h2>Connecting Talent, Clubs &amp; Global Opportunity</h2>
         <div class="tricolour-line" aria-hidden="true">
@@ -85,8 +92,12 @@
       </div>
 
       <div class="pillars-grid">
-        @for (pillar of pillars; track pillar.title) {
-          <article class="pillar-card" [class]="'pillar-card accent-' + pillar.accent">
+        @for (pillar of pillars; track pillar.title; let i = $index) {
+          <article
+            class="pillar-card reveal"
+            [class]="'pillar-card reveal accent-' + pillar.accent"
+            [style.--reveal-delay]="(i * 90) + 'ms'"
+          >
             <h3>{{ pillar.title }}</h3>
             <p>{{ pillar.description }}</p>
           </article>
@@ -100,7 +111,7 @@
   <section class="departments-section" id="departments">
     <div class="section-shell">
 
-      <div class="section-heading">
+      <div class="section-heading reveal">
         <span class="section-label label-green">WHAT WE DO</span>
         <h2>OUR DEPARTMENTS</h2>
         <div class="tricolour-line center-line" aria-hidden="true">
@@ -122,8 +133,12 @@
       </div>
 
       <div class="departments-grid">
-        @for (department of departments; track department.name) {
-          <article class="department-card" [class]="'department-card card-' + department.accent">
+        @for (department of departments; track department.name; let i = $index) {
+          <article
+            class="department-card reveal"
+            [class]="'department-card reveal card-' + department.accent"
+            [style.--reveal-delay]="((i % 4) * 80) + 'ms'"
+          >
 
             <div class="department-image" [class]="'department-image fallback-' + department.accent">
               @if (!hasImageError(department.name)) {
@@ -164,7 +179,7 @@
   <!-- Partnership CTA Banner -->
   <section class="cta-section">
     <div class="section-shell">
-      <div class="cta-banner">
+      <div class="cta-banner reveal">
         <div class="cta-copy">
           <span class="cta-tag">GLOBAL COLLABORATION</span>
           <h2>Ready to Work With SUPERGEN 2020 INTERNATIONAL?</h2>
@@ -182,7 +197,7 @@
   </section>
 
   <!-- Department Quick-View Modal -->
-  @if (selectedDepartment; as dept) {
+  @if (selectedDepartment(); as dept) {
     <div class="modal-backdrop" (click)="closeDepartment()" role="dialog" aria-modal="true" [attr.aria-label]="dept.name">
       <div class="modal-card" (click)="$event.stopPropagation()">
         <div class="panel-stripe" aria-hidden="true">

@@ -1,4 +1,4 @@
-/* SUPERGEN 2020 INTERNATIONAL Corporate Design Tokens & Shared Utilities */
+/* SUPERGEN 2020 INTERNATIONAL Corporate Design Tokens, Animations & Shared Utilities */
 :root {
   --sg-green: #16803c;
   --sg-green-dark: #123b24;
@@ -93,10 +93,10 @@ body {
   text-decoration: none;
   border: 2px solid transparent;
   cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.btn:hover { transform: translateY(-2px); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.16); }
 .btn-yellow { background: var(--sg-yellow); color: var(--sg-green-dark); }
 .btn-yellow:hover { background: var(--sg-white); }
 .btn-red { background: var(--sg-red); color: var(--sg-white); }
@@ -106,10 +106,56 @@ body {
 .btn-outline-red { background: var(--sg-white); color: var(--sg-red); border-color: var(--sg-red); }
 .btn-outline-red:hover { background: var(--sg-red); color: var(--sg-white); }
 
+/* Keyframes & Scroll Reveal Animations */
+@keyframes heroDrift {
+  0% { transform: scale(1.06) translate3d(0, 0, 0); }
+  100% { transform: scale(1.13) translate3d(-1.4%, -0.8%, 0); }
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(18px, -14px, 0) scale(1.08); }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseRing {
+  0%, 100% { box-shadow: 0 0 0 3px var(--sg-yellow), 0 0 0 6px rgba(242, 194, 48, 0.22); }
+  50% { box-shadow: 0 0 0 3px var(--sg-yellow), 0 0 0 10px rgba(242, 194, 48, 0); }
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.94) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.reveal-enabled .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-enabled .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(18, 59, 36, 0.68);
+  background: rgba(18, 59, 36, 0.7);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -126,6 +172,7 @@ body {
   padding: 28px;
   overflow: hidden;
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.25);
+  animation: modalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .modal-header { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
@@ -135,3 +182,11 @@ body {
 .modal-card p { margin: 0 0 16px; color: var(--sg-muted); line-height: 1.65; }
 .focus-list { margin: 0 0 22px; padding-left: 18px; color: var(--sg-text); line-height: 1.8; }
 .modal-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
