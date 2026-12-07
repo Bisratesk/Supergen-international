@@ -1,0 +1,6 @@
+@Supergen.API_HostAddress = http://localhost:5088
+
+GET {{Supergen.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
