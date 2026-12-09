@@ -807,3 +807,25 @@
     height: 200px;
   }
 }
+/* BUY NOW BUTTON - HOVER ONLY */
+
+.sg-btn {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sg-btn:hover {
+  background-color: #104d2a !important;
+  border-color: #104d2a !important;
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(16, 77, 42, 0.25);
+}
+
+.sg-btn .ball-badge {
+  transition: transform 0.3s ease;
+}
+
+.sg-btn:hover .ball-badge {
+  transform: rotate(20deg) scale(1.1);
+}

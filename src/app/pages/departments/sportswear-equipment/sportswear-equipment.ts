@@ -1,195 +1,283 @@
 
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { FormsModule, NgForm } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { forkJoin } from 'rxjs';
+
+interface Category {
+  id: number;
+  name: string;
+  description: string;
+}
+
+interface ApiProduct {
+  id: number;
+  name: string;
+  description: string;
+  imageUrl: string;
+  categoryId: number;
+  isActive: boolean;
+}
 
 interface SampleProduct {
+  id: number;
   name: string;
   description: string;
   image: string;
 }
 
+interface SelectedProduct {
+  item: SampleProduct;
+  quantity: number;
+}
+
+interface PurchaseRequest {
+  customerName: string;
+  email: string;
+  phone: string;
+  organization: string;
+  productId: number;
+  quantity: number;
+  preferredSize: string;
+  additionalRequirements: string;
+}
+
 @Component({
   selector: 'app-sportswear-equipment',
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule],
   templateUrl: './sportswear-equipment.html',
   styleUrl: './sportswear-equipment.css'
 })
-export class SportswearEquipment {
+export class SportswearEquipment implements OnInit {
+
+  private readonly http = inject(HttpClient);
+
+  private readonly apiUrl = 'http://localhost:5154/api';
 
   readonly selectedProduct = signal('');
-  readonly selectedItem = signal<SampleProduct | null>(null);
+
+  readonly selectedItems = signal<SelectedProduct[]>([]);
+
   readonly submitted = signal(false);
   readonly showEnquiryModal = signal(false);
-
   readonly currentStep = signal(1);
 
+  readonly isLoadingProducts = signal(false);
+  readonly isSubmitting = signal(false);
+  readonly errorMessage = signal('');
+
   readonly products: Record<string, SampleProduct[]> = {
-    'Home Kits': [
-      {
-        name: 'Classic Home Kit',
-        description: 'Traditional home jersey and matching shorts.',
-        image: 'https://placehold.co/400x500/16834a/ffffff?text=Classic+Home+Kit'
-      },
-      {
-        name: 'Modern Home Kit',
-        description: 'Modern football jersey with a stylish design.',
-        image: 'https://placehold.co/400x500/123b24/ffffff?text=Modern+Home+Kit'
-      },
-      {
-        name: 'Premium Home Kit',
-        description: 'Premium-quality home jersey and shorts.',
-        image: 'https://placehold.co/400x500/226b45/ffffff?text=Premium+Home+Kit'
-      },
-      {
-        name: 'Custom Home Kit',
-        description: 'A customizable kit for your club or team.',
-        image: 'https://placehold.co/400x500/355b43/ffffff?text=Custom+Home+Kit'
-      }
-    ],
-
-    'Away Kits': [
-      {
-        name: 'Classic Away Kit',
-        description: 'A classic away jersey and matching shorts.',
-        image: 'https://placehold.co/400x500/eeeeee/123b24?text=Classic+Away+Kit'
-      },
-      {
-        name: 'Modern Away Kit',
-        description: 'A modern design for away matches.',
-        image: 'https://placehold.co/400x500/263b67/ffffff?text=Modern+Away+Kit'
-      },
-      {
-        name: 'Premium Away Kit',
-        description: 'A premium-quality away uniform.',
-        image: 'https://placehold.co/400x500/9b3030/ffffff?text=Premium+Away+Kit'
-      },
-      {
-        name: 'Custom Away Kit',
-        description: 'An away kit designed to your preferences.',
-        image: 'https://placehold.co/400x500/555555/ffffff?text=Custom+Away+Kit'
-      }
-    ],
-
-    'Training Kits': [
-      {
-        name: 'Training Jersey',
-        description: 'Lightweight jersey for regular training.',
-        image: 'https://placehold.co/400x500/16834a/ffffff?text=Training+Jersey'
-      },
-      {
-        name: 'Training Set',
-        description: 'Matching training shirt and shorts.',
-        image: 'https://placehold.co/400x500/234f75/ffffff?text=Training+Set'
-      },
-      {
-        name: 'Team Tracksuit',
-        description: 'Comfortable tracksuit for team sessions.',
-        image: 'https://placehold.co/400x500/333333/ffffff?text=Team+Tracksuit'
-      },
-      {
-        name: 'Custom Training Kit',
-        description: 'Training clothing customized for your team.',
-        image: 'https://placehold.co/400x500/8a6b22/ffffff?text=Custom+Training+Kit'
-      }
-    ],
-
-    'Training Gear': [
-      {
-        name: 'Football Boots',
-        description: 'Football boots for training and practice.',
-        image: 'https://placehold.co/400x500/333333/ffffff?text=Football+Boots'
-      },
-      {
-        name: 'Sports Socks',
-        description: 'Comfortable socks for football players.',
-        image: 'https://placehold.co/400x500/eeeeee/123b24?text=Sports+Socks'
-      },
-      {
-        name: 'Training Bibs',
-        description: 'Training bibs for team practice sessions.',
-        image: 'https://placehold.co/400x500/ed9b24/123b24?text=Training+Bibs'
-      },
-      {
-        name: 'Training Tracksuit',
-        description: 'Sportswear for warm-ups and training.',
-        image: 'https://placehold.co/400x500/123b24/ffffff?text=Training+Tracksuit'
-      }
-    ],
-
-    'Match Equipment': [
-      {
-        name: 'Football',
-        description: 'Match and training footballs.',
-        image: 'https://placehold.co/400x500/eeeeee/123b24?text=Football'
-      },
-      {
-        name: 'Goalkeeper Gloves',
-        description: 'Gloves designed for goalkeepers.',
-        image: 'https://placehold.co/400x500/16834a/ffffff?text=Goalkeeper+Gloves'
-      },
-      {
-        name: 'Training Cones',
-        description: 'Cones for drills and training exercises.',
-        image: 'https://placehold.co/400x500/ed9b24/123b24?text=Training+Cones'
-      },
-      {
-        name: 'Goal Nets',
-        description: 'Football goal nets for matches and practice.',
-        image: 'https://placehold.co/400x500/355b43/ffffff?text=Goal+Nets'
-      }
-    ]
+    'Home Kits': [],
+    'Away Kits': [],
+    'Training Kits': [],
+    'Training Gear': [],
+    'Match Equipment': []
   };
 
+  private categories: Category[] = [];
+
+  ngOnInit(): void {
+    this.loadProducts();
+  }
+
+  // Load categories and products from the backend
+  loadProducts(): void {
+    this.isLoadingProducts.set(true);
+    this.errorMessage.set('');
+
+    forkJoin({
+      categories: this.http.get<Category[]>(
+        `${this.apiUrl}/categories`
+      ),
+      products: this.http.get<ApiProduct[]>(
+        `${this.apiUrl}/products`
+      )
+    }).subscribe({
+      next: (result) => {
+        this.categories = result.categories;
+
+        Object.keys(this.products).forEach(category => {
+          this.products[category] = [];
+        });
+
+        result.products.forEach(product => {
+          const category = this.categories.find(
+            item => item.id === product.categoryId
+          );
+
+          if (category && this.products[category.name]) {
+            this.products[category.name].push({
+              id: product.id,
+              name: product.name,
+              description: product.description,
+              image: product.imageUrl
+            });
+          }
+        });
+
+        this.isLoadingProducts.set(false);
+
+        console.log('Categories loaded:', this.categories);
+        console.log('Products loaded:', this.products);
+      },
+
+      error: (error) => {
+        console.error('Could not load products:', error);
+
+        this.errorMessage.set(
+          'Unable to load products. Please check that the backend is running.'
+        );
+
+        this.isLoadingProducts.set(false);
+      }
+    });
+  }
+
+  // Open the product selection modal
   startEnquiry(category: string): void {
     this.selectedProduct.set(category);
-    this.selectedItem.set(null);
+    this.selectedItems.set([]);
     this.currentStep.set(1);
     this.submitted.set(false);
+    this.errorMessage.set('');
     this.showEnquiryModal.set(true);
+
+    if (this.isLoadingProducts()) {
+      return;
+    }
+
+    if (!this.products[category]?.length) {
+      this.errorMessage.set(
+        'No products are currently available in this category.'
+      );
+    }
   }
 
-  selectItem(item: SampleProduct): void {
-    this.selectedItem.set(item);
+  // Select or deselect a product without affecting other selections
+  toggleItem(item: SampleProduct): void {
+    this.selectedItems.update(items => {
+      const alreadySelected = items.some(
+        selected => selected.item.id === item.id
+      );
+
+      if (alreadySelected) {
+        return items.filter(
+          selected => selected.item.id !== item.id
+        );
+      }
+
+      return [
+        ...items,
+        {
+          item,
+          quantity: 1
+        }
+      ];
+    });
+
+    this.errorMessage.set('');
   }
 
+  // Check whether a product is selected
+  isItemSelected(productId: number): boolean {
+    return this.selectedItems().some(
+      selected => selected.item.id === productId
+    );
+  }
+
+  // Update the quantity of an individual selected product
+  updateQuantity(productId: number, value: string | number): void {
+    const quantity = Math.max(
+      1,
+      Math.min(10000, Number(value) || 1)
+    );
+
+    this.selectedItems.update(items =>
+      items.map(selected =>
+        selected.item.id === productId
+          ? { ...selected, quantity }
+          : selected
+      )
+    );
+  }
+
+  // Move to the shared customer enquiry form
   continueToEnquiry(): void {
-    if (!this.selectedItem()) {
-      alert('Please select a product first.');
+    if (this.selectedItems().length === 0) {
+      alert('Please select at least one product first.');
       return;
     }
 
     this.currentStep.set(2);
+    this.errorMessage.set('');
   }
 
+  // Return to product selection
   goBackToProducts(): void {
     this.currentStep.set(1);
+    this.errorMessage.set('');
   }
 
+  // Close the modal
   closeEnquiry(): void {
     this.showEnquiryModal.set(false);
     this.selectedProduct.set('');
-    this.selectedItem.set(null);
+    this.selectedItems.set([]);
     this.currentStep.set(1);
     this.submitted.set(false);
+    this.errorMessage.set('');
+    this.isSubmitting.set(false);
   }
 
+  // Submit one purchase request for each selected product
   submitEnquiry(form: NgForm): void {
-    if (form.invalid || !this.selectedItem()) {
+    const selected = this.selectedItems();
+
+    if (form.invalid || selected.length === 0) {
       form.control.markAllAsTouched();
-      alert('Please complete all required fields correctly.');
+      alert('Please complete all required fields and select at least one product.');
       return;
     }
 
-    const enquiry = {
-      ...form.value,
-      category: this.selectedProduct(),
-      selectedItem: this.selectedItem()?.name
-    };
+    const submissions = selected.map(product => {
+      const request: PurchaseRequest = {
+        customerName: form.value.fullName,
+        email: form.value.email,
+        phone: form.value.phone,
+        organization: form.value.organisation || '',
+        productId: product.item.id,
+        quantity: product.quantity,
+        preferredSize: form.value.size || '',
+        additionalRequirements: form.value.message || ''
+      };
 
-    console.log('Product enquiry submitted:', enquiry);
+      return this.http.post(
+        `${this.apiUrl}/purchaserequests`,
+        request
+      );
+    });
 
-    this.submitted.set(true);
+    this.isSubmitting.set(true);
+    this.errorMessage.set('');
+
+    forkJoin(submissions).subscribe({
+      next: (responses) => {
+        console.log('Purchase requests saved:', responses);
+
+        this.isSubmitting.set(false);
+        this.submitted.set(true);
+      },
+
+      error: (error) => {
+        console.error('Purchase request submission failed:', error);
+
+        this.isSubmitting.set(false);
+
+        this.errorMessage.set(
+          'Some requests may not have been submitted. Please check with the team before trying again.'
+        );
+      }
+    });
   }
 }

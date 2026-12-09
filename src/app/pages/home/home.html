@@ -1,3 +1,4 @@
+
 <main class="home-page" [class.reveal-enabled]="revealEnabled()">
 
   <!-- Corporate Tri-Colour Bar -->
@@ -8,7 +9,7 @@
     <span class="ribbon-white"></span>
   </div>
 
-  <!-- Hero Section with Classy Blurred Football Backdrop -->
+  <!-- Hero Section -->
   <section class="hero-section">
     <div class="hero-backdrop" aria-hidden="true">
       <img src="hero-football.jpg" alt="" class="hero-bg-img">
@@ -49,6 +50,7 @@
             Explore Departments
             <span class="btn-icon" aria-hidden="true">→</span>
           </a>
+
           <a href="#contact" class="btn btn-football-red">
             Partner With Us
             <span class="btn-icon" aria-hidden="true">→</span>
@@ -67,6 +69,7 @@
           <p class="panel-eyebrow">INTEGRATED SPORTS GROUP</p>
           <span class="panel-chip">2020 · GLOBAL</span>
         </div>
+
         <h2>Built for Talent, Clubs &amp; Global Partners</h2>
 
         <div class="highlights-grid">
@@ -89,6 +92,7 @@
       <div class="about-copy reveal">
         <span class="section-label label-red">WHO WE ARE</span>
         <h2>Connecting Talent, Clubs &amp; Global Opportunity</h2>
+
         <div class="tricolour-line" aria-hidden="true">
           <span class="bg-green"></span>
           <span class="bg-yellow"></span>
@@ -119,6 +123,7 @@
               <span class="pillar-num">{{ pillar.code }}</span>
               <span class="pillar-line" aria-hidden="true"></span>
             </div>
+
             <h3>{{ pillar.title }}</h3>
             <p>{{ pillar.description }}</p>
           </article>
@@ -135,6 +140,7 @@
       <div class="section-heading reveal">
         <span class="section-label label-green">WHAT WE DO</span>
         <h2>OUR DEPARTMENTS</h2>
+
         <div class="tricolour-line center-line" aria-hidden="true">
           <span class="bg-green"></span>
           <span class="bg-yellow"></span>
@@ -174,6 +180,7 @@
                   <span class="fallback-tag">SUPERGEN</span>
                 </div>
               }
+
               <div class="image-vignette" aria-hidden="true"></div>
               <span class="dept-cat">{{ department.category }}</span>
               <span class="dept-badge">{{ department.code }}</span>
@@ -212,9 +219,12 @@
   <section class="cta-section">
     <div class="section-shell">
       <div class="cta-banner reveal">
+
         <div class="cta-copy">
           <span class="cta-tag">GLOBAL COLLABORATION</span>
+
           <h2>Ready to Work With SUPERGEN 2020 INTERNATIONAL?</h2>
+
           <p>
             Connect with our specialists in player management, scouting, club
             services, sportswear, technology, and international events.
@@ -231,47 +241,14 @@
                 <circle cx="12" cy="11.2" r="1.4" fill="#bd2626"/>
               </svg>
             </span>
+
             Contact Our Team
             <span class="btn-icon" aria-hidden="true">→</span>
           </a>
         </div>
+
       </div>
     </div>
   </section>
-
-  <!-- Department Quick-View Modal -->
-  @if (selectedDepartment(); as dept) {
-    <div class="modal-backdrop" (click)="closeDepartment()" role="dialog" aria-modal="true" [attr.aria-label]="dept.name">
-      <div class="modal-card" (click)="$event.stopPropagation()">
-        <div class="panel-stripe" aria-hidden="true">
-          <span class="bg-green"></span>
-          <span class="bg-yellow"></span>
-          <span class="bg-red"></span>
-        </div>
-
-        <div class="modal-header">
-          <span class="modal-code">DEPARTMENT {{ dept.code }}</span>
-          <button type="button" class="modal-close" (click)="closeDepartment()" aria-label="Close">×</button>
-        </div>
-
-        <h3>{{ dept.name }}</h3>
-        <p>{{ dept.description }}</p>
-
-        <ul class="focus-list">
-          @for (area of dept.focusAreas; track area) {
-            <li>{{ area }}</li>
-          }
-        </ul>
-
-        <div class="modal-actions">
-          <a href="#contact" class="btn btn-green" (click)="closeDepartment()">
-            Enquire Now
-            <span class="btn-icon" aria-hidden="true">→</span>
-          </a>
-          <button type="button" class="btn btn-outline-red" (click)="closeDepartment()">Close</button>
-        </div>
-      </div>
-    </div>
-  }
 
 </main>

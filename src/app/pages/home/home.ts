@@ -1,5 +1,15 @@
+
 import { isPlatformBrowser } from '@angular/common';
-import { AfterViewInit, Component, ElementRef, OnDestroy, PLATFORM_ID, inject, signal } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  OnDestroy,
+  PLATFORM_ID,
+  inject,
+  signal
+} from '@angular/core';
+import { Router } from '@angular/router';
 
 export type CorporateAccent = 'green' | 'yellow' | 'red';
 
@@ -36,6 +46,8 @@ export interface CorporatePillar {
 export class Home implements AfterViewInit, OnDestroy {
   private readonly hostRef = inject(ElementRef<HTMLElement>);
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly router = inject(Router);
+
   private observer: IntersectionObserver | null = null;
 
   readonly highlights: CorporateHighlight[] = [
@@ -148,20 +160,25 @@ export class Home implements AfterViewInit, OnDestroy {
   ];
 
   private readonly brokenImages = signal<ReadonlySet<string>>(new Set());
-  readonly selectedDepartment = signal<Department | null>(null);
+
   readonly revealEnabled = signal(false);
 
   ngAfterViewInit(): void {
-    if (!isPlatformBrowser(this.platformId) || typeof IntersectionObserver === 'undefined') {
+    if (
+      !isPlatformBrowser(this.platformId) ||
+      typeof IntersectionObserver === 'undefined'
+    ) {
       return;
     }
 
-    const targets = this.hostRef.nativeElement.querySelectorAll('.reveal') as NodeListOf<Element>;
+    const targets = this.hostRef.nativeElement.querySelectorAll('.reveal');
+
     if (!targets.length) {
       return;
     }
 
     this.revealEnabled.set(true);
+
     this.observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -171,10 +188,15 @@ export class Home implements AfterViewInit, OnDestroy {
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      {
+        threshold: 0.12,
+        rootMargin: '0px 0px -30px 0px'
+      }
     );
 
-    targets.forEach((el: Element) => this.observer?.observe(el));
+    targets.forEach((element: Element) => {
+  this.observer?.observe(element);
+});
   }
 
   ngOnDestroy(): void {
@@ -194,10 +216,10 @@ export class Home implements AfterViewInit, OnDestroy {
   }
 
   openDepartment(department: Department): void {
-    this.selectedDepartment.set(department);
-  }
+    console.log('Department clicked:', department.name);
 
-  closeDepartment(): void {
-    this.selectedDepartment.set(null);
+    if (department.name === 'Sportswear & Equipment') {
+      this.router.navigateByUrl('/departments/sportswear-equipment');
+    }
   }
 }
