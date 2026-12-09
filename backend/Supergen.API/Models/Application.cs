@@ -15,5 +15,9 @@ namespace Supergen.API.Models
         public Candidate? Candidate { get; set; }
 
         public Video? Video { get; set; }
+
+        public int? ScholarshipId { get; set; }
+
+        public Scholarship? Scholarship { get; set; }
     }
 }
