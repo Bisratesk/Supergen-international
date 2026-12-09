@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("f1d43c78-8bbd-4b9c-adbc-b8f9f0e59bd3")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("Supergen.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6735a58fa6a80d79bb98fec8e9aa07dc025e1971")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6eb8fb708a0ff1280ef11b16f00c5cd7fafe8878")]
 [assembly: System.Reflection.AssemblyProductAttribute("Supergen.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Supergen.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
