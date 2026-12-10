@@ -149,6 +149,77 @@ namespace Supergen.API.Migrations
                     b.ToTable("Candidates");
                 });
 
+            modelBuilder.Entity("Supergen.API.Models.Kit", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ImagePath")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsAvailable")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsPublished")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("StockQuantity")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoryId");
+
+                    b.ToTable("Kits");
+                });
+
+            modelBuilder.Entity("Supergen.API.Models.KitCategory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("KitCategories");
+                });
+
             modelBuilder.Entity("Supergen.API.Models.Scholarship", b =>
                 {
                     b.Property<int>("Id")
@@ -235,11 +306,24 @@ namespace Supergen.API.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Supergen.API.Models.Scholarship", null)
+                    b.HasOne("Supergen.API.Models.Scholarship", "Scholarship")
                         .WithMany("Applications")
                         .HasForeignKey("ScholarshipId");
 
                     b.Navigation("Candidate");
+
+                    b.Navigation("Scholarship");
+                });
+
+            modelBuilder.Entity("Supergen.API.Models.Kit", b =>
+                {
+                    b.HasOne("Supergen.API.Models.KitCategory", "Category")
+                        .WithMany("Kits")
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Category");
                 });
 
             modelBuilder.Entity("Supergen.API.Models.Video", b =>
@@ -261,6 +345,11 @@ namespace Supergen.API.Migrations
             modelBuilder.Entity("Supergen.API.Models.Candidate", b =>
                 {
                     b.Navigation("Applications");
+                });
+
+            modelBuilder.Entity("Supergen.API.Models.KitCategory", b =>
+                {
+                    b.Navigation("Kits");
                 });
 
             modelBuilder.Entity("Supergen.API.Models.Scholarship", b =>

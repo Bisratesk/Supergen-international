@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Supergen.API.Models;
 
+
 namespace Supergen.API.Data
 {
     public class ApplicationDbContext : DbContext
@@ -23,6 +24,9 @@ namespace Supergen.API.Data
 
         public DbSet<Scholarship> Scholarships => Set<Scholarship>();
 
+        public DbSet<Kit> Kits => Set<Kit>();
+public DbSet<KitCategory> KitCategories => Set<KitCategory>();
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -44,6 +48,20 @@ namespace Supergen.API.Data
                 .HasOne(a => a.Admin)
                 .WithMany()
                 .HasForeignKey(a => a.AdminId);
+
+            modelBuilder.Entity<Kit>()
+    .HasOne(k => k.Category)
+    .WithMany(c => c.Kits)
+    .HasForeignKey(k => k.CategoryId)
+    .OnDelete(DeleteBehavior.Restrict);
+
+modelBuilder.Entity<Kit>()
+    .Property(k => k.Price)
+    .HasPrecision(18, 2);
+
+modelBuilder.Entity<KitCategory>()
+    .HasIndex(c => c.Name)
+    .IsUnique();
         }
     }
 }

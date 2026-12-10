@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Supergen.API.Data;
+using Supergen.API.Services;
 
 namespace Supergen.API.Controllers
 {
@@ -12,11 +13,15 @@ namespace Supergen.API.Controllers
     public class ApplicationController : ControllerBase
     {
         private readonly ApplicationDbContext _context;
+        private readonly ActivityLogService _activityLogService;
 
-        public ApplicationController(ApplicationDbContext context)
-        {
-            _context = context;
-        }
+        public ApplicationController(
+    ApplicationDbContext context,
+    ActivityLogService activityLogService)
+{
+    _context = context;
+    _activityLogService = activityLogService;
+}
 
         // Get all applications
         [HttpGet]
@@ -108,13 +113,17 @@ namespace Supergen.API.Controllers
 
             if (application.Status != "Pending")
                 return BadRequest(new { message = "Only pending applications can be approved." });
+application.Status = "Approved";
+application.AdminNotes = adminNotes;
 
-            application.Status = "Approved";
-            application.AdminNotes = adminNotes;
+await _context.SaveChangesAsync();
 
-            await _context.SaveChangesAsync();
+await _activityLogService.LogAsync(
+    "Approved Application",
+    $"Approved application ID: {application.Id}"
+);
 
-            return Ok(new { message = "Application approved successfully." });
+return Ok(new { message = "Application approved successfully." });
         }
 
         // Reject application
@@ -130,11 +139,16 @@ namespace Supergen.API.Controllers
                 return BadRequest(new { message = "Only pending applications can be rejected." });
 
             application.Status = "Rejected";
-            application.AdminNotes = adminNotes;
+application.AdminNotes = adminNotes;
 
-            await _context.SaveChangesAsync();
+await _context.SaveChangesAsync();
 
-            return Ok(new { message = "Application rejected successfully." });
-        }
+await _activityLogService.LogAsync(
+    "Rejected Application",
+    $"Rejected application ID: {application.Id}"
+);
+
+return Ok(new { message = "Application rejected successfully." });
     }
+}
 }

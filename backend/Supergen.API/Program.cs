@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Identity;
 using Supergen.API.Models;
 using Microsoft.OpenApi;
 
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Database connection
@@ -55,6 +56,8 @@ builder.Services.AddAuthorization();
 builder.Services.AddScoped<AdminAuthService>();
 
 builder.Services.AddControllers();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ActivityLogService>();
 
 builder.Services.AddSwaggerGen();
 builder.Services.AddEndpointsApiExplorer();
@@ -121,7 +124,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
+app.UseStaticFiles();
 app.UseAuthentication();
 app.UseAuthorization();
 

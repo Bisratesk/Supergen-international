@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Supergen.API.Data;
 using Supergen.API.Models;
+using Supergen.API.Services;
+
 
 namespace Supergen.API.Controllers
 {
@@ -13,12 +15,15 @@ namespace Supergen.API.Controllers
     public class ScholarshipController : ControllerBase
     {
         private readonly ApplicationDbContext _context;
+        private readonly ActivityLogService _activityLogService;
 
-        public ScholarshipController(ApplicationDbContext context)
-        {
-            _context = context;
-        }
-
+        public ScholarshipController(
+    ApplicationDbContext context,
+    ActivityLogService activityLogService)
+{
+    _context = context;
+    _activityLogService = activityLogService;
+}
         // Get all scholarships
         [HttpGet]
         public async Task<IActionResult> GetAll()
@@ -51,6 +56,27 @@ namespace Supergen.API.Controllers
 
             _context.Scholarships.Add(scholarship);
             await _context.SaveChangesAsync();
+
+            await _activityLogService.LogAsync(
+    "Created Scholarship",
+    $"Created scholarship: {scholarship.Title}"
+);
+await _activityLogService.LogAsync(
+    "Updated Scholarship",
+    $"Updated scholarship: {scholarship.Title}"
+);
+await _activityLogService.LogAsync(
+    "Deleted Scholarship",
+    $"Deleted scholarship: {scholarship.Title}"
+);
+await _activityLogService.LogAsync(
+    "Opened Scholarship",
+    $"Opened scholarship: {scholarship.Title}"
+);
+await _activityLogService.LogAsync(
+    "Closed Scholarship",
+    $"Closed scholarship: {scholarship.Title}"
+);
 
             return CreatedAtAction(
                 nameof(GetById),
