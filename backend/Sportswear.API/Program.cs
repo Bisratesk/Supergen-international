@@ -8,7 +8,11 @@ var builder = WebApplication.CreateBuilder(args);
 // Register controllers
 builder.Services.AddControllers();
 
-// Allow the Angular frontend to communicate with this API
+// Configure Swagger
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+// Allow Angular frontend to communicate with this API
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AngularApp", policy =>
@@ -26,9 +30,6 @@ builder.Services.AddDbContext<SportswearDbContext>(options =>
         builder.Configuration.GetConnectionString("DefaultConnection")
     ));
 
-// OpenAPI
-builder.Services.AddOpenApi();
-
 var app = builder.Build();
 
 // Seed database with categories and sample products
@@ -40,31 +41,11 @@ using (var scope = app.Services.CreateScope())
     if (!context.Categories.Any())
     {
         context.Categories.AddRange(
-            new Category
-            {
-                Name = "Home Kits",
-                Description = "Official home football kits"
-            },
-            new Category
-            {
-                Name = "Away Kits",
-                Description = "Official away football kits"
-            },
-            new Category
-            {
-                Name = "Training Kits",
-                Description = "Football training uniforms"
-            },
-            new Category
-            {
-                Name = "Training Gear",
-                Description = "Training clothing and accessories"
-            },
-            new Category
-            {
-                Name = "Match Equipment",
-                Description = "Equipment used during football matches"
-            }
+            new Category { Name = "Home Kits", Description = "Official home football kits" },
+            new Category { Name = "Away Kits", Description = "Official away football kits" },
+            new Category { Name = "Training Kits", Description = "Football training uniforms" },
+            new Category { Name = "Training Gear", Description = "Training clothing and accessories" },
+            new Category { Name = "Match Equipment", Description = "Equipment used during football matches" }
         );
 
         context.SaveChanges();
@@ -115,10 +96,11 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
-// Configure HTTP pipeline
+// HTTP pipeline
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();

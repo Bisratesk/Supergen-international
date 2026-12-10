@@ -64,6 +64,18 @@ namespace Sportswear.API.Controllers
                 });
         }
 
+        // GET: api/purchaserequests
+        [HttpGet]
+        public async Task<IActionResult> GetAllPurchaseRequests()
+        {
+            var requests = await _context.PurchaseRequests
+                .Include(p => p.Product)
+                .OrderByDescending(p => p.CreatedAtUtc)
+                .ToListAsync();
+
+            return Ok(requests);
+        }
+
         // GET: api/purchaserequests/1
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetPurchaseRequest(int id)
