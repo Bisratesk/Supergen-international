@@ -18,7 +18,7 @@
   <nav class="navbar" aria-label="Primary Navigation">
     <div class="nav-container">
 
-      <a href="#" class="brand" (click)="selectSection('home')">
+      <a href="/" class="brand" (click)="selectSection('home')">
         <span class="brand-crest" aria-hidden="true">
           <svg viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M20 2L36 8.5V21.5C36 31.6 29.2 38.8 20 42C10.8 38.8 4 31.6 4 21.5V8.5L20 2Z" fill="#123b24" stroke="#f2c230" stroke-width="2.2"/>
@@ -51,12 +51,12 @@
       </button>
 
       <div class="nav-links" [class.active]="menuOpen()">
-        <a href="#" [class.is-active]="activeSection() === 'home'" (click)="selectSection('home')">Home</a>
-        <a href="#about" [class.is-active]="activeSection() === 'about'" (click)="selectSection('about')">About Us</a>
-        <a href="#departments" [class.is-active]="activeSection() === 'departments'" (click)="selectSection('departments')">Our Departments</a>
-        <a href="#contact" [class.is-active]="activeSection() === 'contact'" (click)="selectSection('contact')">Contact Us</a>
+        <a href="/" [class.is-active]="activeSection() === 'home'" (click)="selectSection('home')">Home</a>
+        <a href="/#about" [class.is-active]="activeSection() === 'about'" (click)="selectSection('about')">About Us</a>
+        <a href="/#departments" [class.is-active]="activeSection() === 'departments'" (click)="selectSection('departments')">Our Departments</a>
+        <a href="/#contact" [class.is-active]="activeSection() === 'contact'" (click)="selectSection('contact')">Contact Us</a>
 
-        <a href="#contact" class="nav-cta" (click)="selectSection('contact')">
+        <a href="/#contact" class="nav-cta" (click)="selectSection('contact')">
           <span class="nav-ball" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
               <circle cx="12" cy="12" r="10" fill="#ffffff" stroke="#123b24" stroke-width="1.4"/>

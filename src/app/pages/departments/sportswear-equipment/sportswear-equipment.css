@@ -9,13 +9,13 @@
 
 /* HERO SECTION */
 .department-hero {
-  min-height: 490px;
+  min-height: 560px;
   display: flex;
   align-items: center;
   color: white;
   background:
-    linear-gradient(90deg, rgba(9, 35, 20, .96), rgba(9, 35, 20, .55)),
-    url('/hero-football.jpg') center / cover no-repeat;
+    linear-gradient(90deg, rgba(8, 42, 27, 0.88) 0%, rgba(8, 42, 27, 0.62) 55%, rgba(8, 42, 27, 0.42) 100%),
+    url('/hero-football.jpg') 72% center / cover no-repeat;
 }
 
 .hero-content {
@@ -65,19 +65,20 @@
 }
 
 .hero-button {
-  display: inline-block;
-  margin-top: 22px;
-  padding: 15px 25px;
-  border-radius: 5px;
-  background: #16803c;
-  color: white;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px 12px 24px;
+  border-radius: 40px;
+  background: #e5c735;
+  color: #183b2b;
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 800;
   transition: background .3s ease, transform .3s ease;
 }
 
 .hero-button:hover {
-  background: #bd2626;
+  background: #fff;
   transform: translateY(-3px);
 }
 
@@ -250,7 +251,10 @@
 /* ENQUIRY SECTION */
 .enquiry-section {
   padding: 85px 7%;
-  background: #103b24;
+  background:
+    linear-gradient(108deg, rgba(14, 48, 29, 0.92) 0%, rgba(18, 59, 36, 0.72) 48%, rgba(22, 128, 60, 0.45) 100%),
+    url('/hero-football.jpg') 72% center / cover no-repeat;
+  background-color: #103b24;
   color: white;
 }
 
@@ -327,16 +331,17 @@
   margin-top: 25px;
   padding: 15px 25px;
   border: 0;
-  border-radius: 5px;
-  background: #16803c;
-  color: white;
-  font-weight: 700;
+  border-radius: 40px;
+  background: #e5c735;
+  color: #173f2b;
+  font-weight: 800;
   cursor: pointer;
   transition: background .3s ease, transform .3s ease;
 }
 
 .submit-button:hover {
-  background: #bd2626;
+  background: #174b31;
+  color: #fff;
   transform: translateY(-2px);
 }
 
@@ -382,7 +387,7 @@
   }
 
   .department-hero {
-    min-height: 550px;
+    min-height: 490px;
   }
 
   .breadcrumbs {
@@ -429,7 +434,10 @@
 }
 
 .buy-button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   margin-top: 18px;
   padding: 12px 24px;
   background: #176b3a;
@@ -654,14 +662,14 @@
 .ball-badge {
   width: 30px;
   height: 30px;
-  min-width: 30px;
+  flex: 0 0 30px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #ffffff;
+  background: #16803c;
   border-radius: 50%;
   padding: 3px;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, background-color 0.25s ease;
 }
 
 .football-svg {
@@ -677,14 +685,14 @@
 .ball-badge {
   width: 30px;
   height: 30px;
-  min-width: 30px;
+  flex: 0 0 30px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #16834a;
+  background: #16803c;
   border-radius: 50%;
   padding: 0;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, background-color 0.25s ease;
 }
 
 .football-svg {
@@ -797,6 +805,16 @@
   cursor: not-allowed;
 }
 
+.enquiry-modal .buy-button.submit-button {
+  background: #e5c735;
+  color: #173f2b;
+}
+
+.enquiry-modal .buy-button.submit-button:hover:not(:disabled) {
+  background: #174b31;
+  color: #fff;
+}
+
 /* RESPONSIVE PRODUCT GRID */
 @media (max-width: 550px) {
   .sample-product-grid {
@@ -810,22 +828,50 @@
 /* BUY NOW BUTTON - HOVER ONLY */
 
 .sg-btn {
+  width: 100%;
+  max-width: 220px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid #16803c;
+  border-radius: 30px;
+  background: #fff;
+  color: #16803c;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: background 0.3s ease, color 0.3s ease,
+              transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sg-btn-arrow {
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.sg-btn:hover .sg-btn-arrow {
+  transform: translateX(4px);
 }
 
 .sg-btn:hover {
-  background-color: #104d2a !important;
-  border-color: #104d2a !important;
+  background-color: #16803c !important;
+  border-color: #16803c !important;
   color: #ffffff;
   transform: translateY(-3px);
   box-shadow: 0 8px 18px rgba(16, 77, 42, 0.25);
 }
 
 .sg-btn .ball-badge {
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, background-color 0.25s ease;
 }
 
 .sg-btn:hover .ball-badge {
   transform: rotate(20deg) scale(1.1);
+}
+
+.hero-button:hover .ball-badge,
+.submit-button:hover:not(:disabled) .ball-badge,
+.buy-button:hover:not(:disabled) .ball-badge {
+  transform: rotate(25deg) scale(1.08);
 }

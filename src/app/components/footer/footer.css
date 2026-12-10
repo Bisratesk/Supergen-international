@@ -1,6 +1,9 @@
 
 .footer {
-  background: #123b24;
+  background:
+    linear-gradient(108deg, rgba(14, 48, 29, 0.92) 0%, rgba(18, 59, 36, 0.72) 48%, rgba(22, 128, 60, 0.45) 100%),
+    url('/hero-football.jpg') 72% center / cover no-repeat;
+  background-color: #123b24;
   color: white;
   padding: 55px 7% 20px;
 }

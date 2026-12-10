@@ -1,0 +1,298 @@
+
+<!-- HERO SECTION -->
+<section class="department-hero">
+  <div class="hero-overlay">
+    <div class="hero-content">
+      <span class="department-label">DEPARTMENT 07 · GLOBAL FOOTBALL CONNECTIONS</span>
+
+      <h1>International Relations</h1>
+
+      <p>
+        Connecting clubs, organizations and football opportunities across
+        borders through meaningful partnerships and international cooperation.
+      </p>
+
+      <a href="#services" class="hero-button">
+        <span class="ball-badge" aria-hidden="true">⚽</span>
+        Explore Our Services
+        <span class="arrow-circle">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="intro-section">
+  <div class="section-heading">
+    <span class="section-label">BEYOND BORDERS</span>
+    <h2>Connecting Football Around the World</h2>
+    <p>
+      We build international relationships that create opportunities for
+      football clubs, players and organizations. Through collaboration,
+      exchange programmes and international support, we help connect the
+      football community across borders.
+    </p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="offerings-section" id="services">
+  <div class="section-heading">
+    <span class="section-label">WHAT WE OFFER</span>
+    <h2>Our International Services</h2>
+    <p>
+      Professional support and connections that help organizations explore
+      opportunities beyond their borders.
+    </p>
+  </div>
+
+  <div class="offering-grid">
+    <article class="offering-card">
+      <div class="card-number">01</div>
+      <div class="card-icon">🌍</div>
+      <h3>International Club Connections</h3>
+      <p>
+        Building connections between football clubs to encourage cooperation,
+        shared opportunities and international relationships.
+      </p>
+    </article>
+
+    <article class="offering-card">
+      <div class="card-number">02</div>
+      <div class="card-icon">⚽</div>
+      <h3>Cross-Border Transfer Support</h3>
+      <p>
+        Supporting clubs and players with guidance and coordination throughout
+        international transfer processes.
+      </p>
+    </article>
+
+    <article class="offering-card">
+      <div class="card-number">03</div>
+      <div class="card-icon">🤝</div>
+      <h3>Federation & Organization Partnerships</h3>
+      <p>
+        Developing partnerships with football federations and organizations
+        to strengthen international collaboration.
+      </p>
+    </article>
+
+    <article class="offering-card">
+      <div class="card-number">04</div>
+      <div class="card-icon">🏆</div>
+      <h3>Exchange & Trial Programmes</h3>
+      <p>
+        Supporting exchange and trial opportunities that connect football
+        talent with international experiences.
+      </p>
+    </article>
+
+    <article class="offering-card">
+      <div class="card-number">05</div>
+      <div class="card-icon">📋</div>
+      <h3>International Procedures Guidance</h3>
+      <p>
+        Providing guidance on international procedures involved in football
+        activities and cross-border cooperation.
+      </p>
+    </article>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section class="activities-section">
+  <div class="section-heading">
+    <span class="section-label">OUR GLOBAL ENGAGEMENT</span>
+    <h2>International Activities</h2>
+    <p>
+      Creating opportunities for meaningful engagement and collaboration
+      across the international football community.
+    </p>
+  </div>
+
+  <div class="activity-grid">
+    <article class="activity-card">
+      <div class="activity-icon">✈️</div>
+      <h3>Delegation Visits</h3>
+      <p>
+        Facilitating visits that encourage knowledge sharing and stronger
+        relationships between football organizations.
+      </p>
+    </article>
+
+    <article class="activity-card">
+      <div class="activity-icon">🤝</div>
+      <h3>Partnership Meetings</h3>
+      <p>
+        Bringing organizations together to discuss collaboration and
+        international football opportunities.
+      </p>
+    </article>
+
+    <article class="activity-card">
+      <div class="activity-icon">🌐</div>
+      <h3>International Networking Events</h3>
+      <p>
+        Creating spaces for football professionals and organizations to
+        connect and develop international relationships.
+      </p>
+    </article>
+  </div>
+</section>
+
+<!-- CONTACT / ENQUIRY -->
+<section class="contact-section" id="contact">
+  <div class="contact-container">
+    <div class="contact-info">
+      <span class="section-label">LET'S CONNECT</span>
+      <h2>Build International Football Connections With Us</h2>
+      <p>
+        Are you a football club, federation, organization or individual
+        interested in international collaboration? Send us an enquiry
+        and let's explore opportunities together.
+      </p>
+
+      <div class="contact-highlight">
+        <span>🌍</span>
+        <div>
+          <h3>Global Connections</h3>
+          <p>Building relationships beyond borders.</p>
+        </div>
+      </div>
+
+      <div class="contact-highlight">
+        <span>🤝</span>
+        <div>
+          <h3>Meaningful Partnerships</h3>
+          <p>Creating opportunities through cooperation.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-wrapper">
+      @if (!submitted()) {
+        <form #enquiryForm="ngForm" (ngSubmit)="submitEnquiry(enquiryForm)">
+          <h3>International Partnership Enquiry</h3>
+          <p class="form-description">
+            Tell us a little about your interest in working with SUPERGEN.
+          </p>
+
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              ngModel
+              required
+              placeholder="Enter your full name"
+              #fullName="ngModel"
+            />
+            @if (fullName.invalid && fullName.touched) {
+              <small>Please enter your full name.</small>
+            }
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                ngModel
+                required
+                email
+                placeholder="Enter your email"
+                #email="ngModel"
+              />
+              @if (email.invalid && email.touched) {
+                <small>Please enter a valid email.</small>
+              }
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                ngModel
+                placeholder="Enter phone number"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="organization">Club / Organization</label>
+            <input
+              type="text"
+              id="organization"
+              name="organization"
+              ngModel
+              placeholder="Enter your club or organization"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="enquiryType">Enquiry Type *</label>
+            <select
+              id="enquiryType"
+              name="enquiryType"
+              ngModel
+              required
+              #enquiryType="ngModel"
+            >
+              <option value="" disabled selected>Select enquiry type</option>
+              <option value="International Club Connections">International Club Connections</option>
+              <option value="Cross-Border Transfer Support">Cross-Border Transfer Support</option>
+              <option value="Federation Partnerships">Federation Partnerships</option>
+              <option value="Exchange and Trial Programmes">Exchange and Trial Programmes</option>
+              <option value="International Procedures Guidance">International Procedures Guidance</option>
+              <option value="Other">Other</option>
+            </select>
+            @if (enquiryType.invalid && enquiryType.touched) {
+              <small>Please select an enquiry type.</small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your Message *</label>
+            <textarea
+              id="message"
+              name="message"
+              ngModel
+              required
+              rows="5"
+              placeholder="Tell us about your international enquiry..."
+              #message="ngModel"
+            ></textarea>
+            @if (message.invalid && message.touched) {
+              <small>Please enter your message.</small>
+            }
+          </div>
+
+          <button type="submit" class="submit-button">
+            <span class="ball-badge" aria-hidden="true">⚽</span>
+            Send Enquiry
+            <span>→</span>
+          </button>
+        </form>
+      } @else {
+        <div class="success-message">
+          <div class="success-icon">✓</div>
+          <h3>Thank You for Your Interest!</h3>
+          <p>
+            Your enquiry has been submitted in this demonstration.
+            Our international relations team will be ready to connect
+            once the enquiry system is integrated.
+          </p>
+          <button type="button" class="submit-button" (click)="submitted.set(false)">
+            <span class="ball-badge" aria-hidden="true">⚽</span>
+            Send Another Enquiry
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</section>

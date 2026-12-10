@@ -1,0 +1,276 @@
+
+<main class="events-page">
+
+  <!-- HERO -->
+  <section class="department-hero">
+    <div class="hero-content">
+      <span class="section-label">SUPERGEN 2020 INTERNATIONAL</span>
+      <h1>Friendly Games, Events &amp; Competitions</h1>
+      <p>
+        Bringing teams together through professionally organised
+        friendly matches, tournaments and football events.
+      </p>
+      <a href="#services" class="hero-button">
+        <span class="ball-badge" aria-hidden="true">⚽</span>
+        Explore Our Services
+      </a>
+    </div>
+  </section>
+
+  <!-- INTRODUCTION -->
+  <section class="department-intro">
+    <div class="section-heading">
+      <span class="section-label">DEPARTMENT 08</span>
+      <h2>Connecting Teams Through Football</h2>
+      <p>
+        We organise football matches, tournaments and sporting events
+        that create opportunities for clubs, teams and young players
+        to compete, connect and grow.
+      </p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="offerings-section" id="services">
+    <div class="section-heading">
+      <span class="section-label">WHAT WE DO</span>
+      <h2>Our Services</h2>
+      <p>
+        Complete event coordination and organisation for football
+        clubs, teams and sports organisations.
+      </p>
+    </div>
+
+    <div class="offering-grid">
+      <article class="offering-card">
+        <div class="offering-number">01</div>
+        <div class="offering-content">
+          <h3>Friendly Match Organisation</h3>
+          <p>
+            Organising friendly football matches that bring clubs
+            and teams together.
+          </p>
+        </div>
+      </article>
+
+      <article class="offering-card">
+        <div class="offering-number">02</div>
+        <div class="offering-content">
+          <h3>Tournament Planning and Management</h3>
+          <p>
+            Planning and managing football tournaments from
+            preparation through delivery.
+          </p>
+        </div>
+      </article>
+
+      <article class="offering-card">
+        <div class="offering-number">03</div>
+        <div class="offering-content">
+          <h3>Event Logistics</h3>
+          <p>
+            Coordinating the logistical requirements involved
+            in delivering sporting events.
+          </p>
+        </div>
+      </article>
+
+      <article class="offering-card">
+        <div class="offering-number">04</div>
+        <div class="offering-content">
+          <h3>Competition and Fixture Coordination</h3>
+          <p>
+            Coordinating competition schedules and fixtures
+            for participating teams.
+          </p>
+        </div>
+      </article>
+
+      <article class="offering-card">
+        <div class="offering-number">05</div>
+        <div class="offering-content">
+          <h3>Team Invitations and Hosting</h3>
+          <p>
+            Managing team invitations and hosting arrangements
+            for football events.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ACTIVITIES -->
+  <section class="activities-section">
+    <div class="section-heading">
+      <span class="section-label">ON THE FIELD</span>
+      <h2>Our Activities</h2>
+      <p>
+        Creating opportunities for football participation,
+        competition and celebration.
+      </p>
+    </div>
+
+    <div class="activities-grid">
+      <article class="activity-card">
+        <span class="activity-number">01</span>
+        <h3>Friendly Matches</h3>
+        <p>Football matches that connect clubs and teams.</p>
+      </article>
+
+      <article class="activity-card">
+        <span class="activity-number">02</span>
+        <h3>Youth and Club Tournaments</h3>
+        <p>Competitive opportunities for youth and football clubs.</p>
+      </article>
+
+      <article class="activity-card">
+        <span class="activity-number">03</span>
+        <h3>Football Festivals</h3>
+        <p>Football events that bring teams and communities together.</p>
+      </article>
+
+      <article class="activity-card">
+        <span class="activity-number">04</span>
+        <h3>Award and Trophy Events</h3>
+        <p>Events celebrating football participation and achievement.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONTACT / ENQUIRY -->
+  <section class="event-contact-section" id="event-enquiry">
+    <div class="contact-container">
+
+      <div class="contact-copy">
+        <span class="section-label">LET'S ORGANISE YOUR EVENT</span>
+        <h2>Planning a Match or Tournament?</h2>
+        <p>
+          Contact our team to discuss friendly matches,
+          tournaments, football festivals or other sporting events.
+        </p>
+
+        <ul>
+          <li>Friendly match organisation</li>
+          <li>Tournament planning and management</li>
+          <li>Event and fixture coordination</li>
+          <li>Team invitations and hosting</li>
+        </ul>
+      </div>
+
+      <div class="event-form-card">
+        @if (!submitted()) {
+          <h3>Send an Event Enquiry</h3>
+          <p>Share your details and tell us about your event.</p>
+
+          <form #eventForm="ngForm" (ngSubmit)="submitEnquiry(eventForm)">
+
+            <div class="form-group">
+              <label for="fullName">Full Name *</label>
+              <input
+                id="fullName"
+                name="fullName"
+                type="text"
+                ngModel
+                required
+                placeholder="Enter your full name"
+              >
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  ngModel
+                  required
+                  email
+                  placeholder="Enter your email"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  ngModel
+                  required
+                  placeholder="Enter your phone"
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="organisation">Club / Organisation</label>
+              <input
+                id="organisation"
+                name="organisation"
+                type="text"
+                ngModel
+                placeholder="Enter your club or organisation"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="eventType">Enquiry Type *</label>
+              <select
+                id="eventType"
+                name="eventType"
+                ngModel
+                required
+              >
+                <option value="" disabled selected>Select event type</option>
+                <option>Friendly Match</option>
+                <option>Youth and Club Tournament</option>
+                <option>Football Festival</option>
+                <option>Award and Trophy Event</option>
+                <option>Other Event</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Event Details *</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                ngModel
+                required
+                placeholder="Tell us about your event, teams and plans..."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="event-submit-button">
+              <span class="ball-badge" aria-hidden="true">⚽</span>
+              Submit Enquiry
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+        } @else {
+          <div class="success-message">
+            <span class="success-icon">✓</span>
+            <h3>Thank You!</h3>
+            <p>
+              Your enquiry has been received in this demonstration.
+              Please contact the SUPERGEN team directly to arrange
+              your event.
+            </p>
+            <button
+              type="button"
+              class="event-submit-button"
+              (click)="submitted.set(false)"
+            >
+              <span class="ball-badge" aria-hidden="true">⚽</span>
+              Send Another Enquiry
+            </button>
+          </div>
+        }
+      </div>
+
+    </div>
+  </section>
+
+</main>

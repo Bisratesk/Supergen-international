@@ -1,0 +1,782 @@
+
+<section class="academy-page">
+
+  <!-- HERO -->
+  <section class="academy-hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="eyebrow">DEPARTMENT 02 · PLAYER DEVELOPMENT</span>
+      <h1>ACADEMY & <span>SCOUTING</span></h1>
+      <p>
+        Discover your potential, develop your talent, and take the next step
+        in your football journey with SUPERGEN 2020 International.
+      </p>
+
+      <button
+        type="button"
+        class="ball-button"
+        (click)="scrollToApplication()">
+        <span class="ball-badge" aria-hidden="true">⚽</span>
+        Start Your Application
+        <span class="arrow-circle" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- INTRODUCTION -->
+  <section class="section intro-section">
+    <div class="section-heading">
+      <span class="section-label">ABOUT THE DEPARTMENT</span>
+      <h2>Developing the <span>Next Generation</span></h2>
+    </div>
+
+    <p class="intro-text">
+      The Academy & Scouting Department focuses on identifying promising
+      football talent and supporting players as they develop their skills,
+      confidence, discipline, and understanding of the game. We aim to create
+      opportunities for aspiring players to grow and progress in football.
+    </p>
+  </section>
+
+  <!-- PROGRAMMES -->
+  <section class="section programmes-section">
+    <div class="section-heading">
+      <span class="section-label">OUR FOCUS</span>
+      <h2>Player Development <span>Pathways</span></h2>
+      <p>Supporting players at different stages of their football journey.</p>
+    </div>
+
+    <div class="programme-grid">
+      <article class="programme-card">
+        <div class="card-number">01</div>
+        <h3>Talent Identification</h3>
+        <p>
+          Identifying promising players through scouting, player profiles,
+          recommendations, and football assessments.
+        </p>
+      </article>
+
+      <article class="programme-card">
+        <div class="card-number">02</div>
+        <h3>Player Development</h3>
+        <p>
+          Encouraging technical growth, tactical understanding, teamwork,
+          discipline, and personal development.
+        </p>
+      </article>
+
+      <article class="programme-card">
+        <div class="card-number">03</div>
+        <h3>Academy Opportunities</h3>
+        <p>
+          Providing aspiring players with opportunities to express their
+          interest and be considered for suitable academy pathways.
+        </p>
+      </article>
+
+      <article class="programme-card">
+        <div class="card-number">04</div>
+        <h3>Player Progression</h3>
+        <p>
+          Supporting player growth and exploring appropriate opportunities
+          for further football development.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- SCOUTING -->
+  <section class="scouting-section">
+    <div class="scouting-content">
+      <span class="section-label">YOUR JOURNEY STARTS HERE</span>
+      <h2>Every Great Player Starts <span>Somewhere.</span></h2>
+      <p>
+        Whether you are part of a local team, an academy, or just beginning
+        your football journey, we welcome aspiring players to introduce
+        themselves through our application process.
+      </p>
+
+      <button
+        type="button"
+        class="ball-button"
+        (click)="scrollToApplication()">
+        <span class="ball-badge" aria-hidden="true">⚽</span>
+        Start Your Application
+        <span class="arrow-circle" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- APPLICATION -->
+  <section class="section application-section" id="academy-application">
+
+    <div class="section-heading">
+      <span class="section-label">PLAYER REGISTRATION</span>
+      <h2>Academy <span>Application</span></h2>
+      <p>
+        Complete the application below to express your interest in joining
+        our academy. Please provide accurate information.
+      </p>
+    </div>
+
+    @if (!submitted()) {
+      <div class="application-container">
+
+        <!-- PROGRESS -->
+        <div class="progress-area">
+          <div class="progress-info">
+            <span>Application Progress</span>
+            <strong>{{ progressPercentage | number:'1.0-0' }}%</strong>
+          </div>
+
+          <div class="progress-track">
+            <div
+              class="progress-fill"
+              [style.width.%]="progressPercentage">
+            </div>
+          </div>
+
+          <div class="step-indicators">
+            <div
+              class="step-indicator"
+              [class.active]="currentStep() === 1"
+              [class.completed]="currentStep() > 1">
+              <span>1</span>
+              <small>Player Info</small>
+            </div>
+
+            @if (isMinor) {
+              <div
+                class="step-indicator"
+                [class.active]="currentStep() === 2"
+                [class.completed]="currentStep() > 2">
+                <span>2</span>
+                <small>Guardian</small>
+              </div>
+            }
+
+            <div
+              class="step-indicator"
+              [class.active]="currentStep() === 3"
+              [class.completed]="currentStep() > 3">
+              <span>3</span>
+              <small>Football</small>
+            </div>
+
+            <div
+              class="step-indicator"
+              [class.active]="currentStep() === 4"
+              [class.completed]="currentStep() > 4">
+              <span>4</span>
+              <small>Physical & Documents</small>
+            </div>
+
+            <div
+              class="step-indicator"
+              [class.active]="currentStep() === 5">
+              <span>5</span>
+              <small>Review</small>
+            </div>
+          </div>
+        </div>
+
+        @if (errorMessage()) {
+          <div class="error-message" role="alert">
+            {{ errorMessage() }}
+          </div>
+        }
+
+        <!-- STEP 1: PLAYER INFORMATION -->
+        @if (currentStep() === 1) {
+          <div class="form-step">
+            <div class="step-title">
+              <span>STEP 01</span>
+              <h3>Player Information</h3>
+              <p>Tell us about the player applying to the academy.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label>Full Name <span>*</span></label>
+                <input
+                  type="text"
+                  name="fullName"
+                  [(ngModel)]="application.fullName"
+                  placeholder="Enter player's full name">
+              </div>
+
+              <div class="form-group">
+                <label>Date of Birth <span>*</span></label>
+                <input
+                  type="date"
+                  name="dateOfBirth"
+                  [(ngModel)]="application.dateOfBirth">
+              </div>
+
+              <div class="form-group">
+                <label>Gender <span>*</span></label>
+                <select
+                  name="gender"
+                  [(ngModel)]="application.gender">
+                  <option value="">Select gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Nationality <span>*</span></label>
+                <input
+                  type="text"
+                  name="nationality"
+                  [(ngModel)]="application.nationality"
+                  placeholder="Enter nationality">
+              </div>
+
+              <div class="form-group">
+                <label>Country of Residence <span>*</span></label>
+                <input
+                  type="text"
+                  name="countryOfResidence"
+                  [(ngModel)]="application.countryOfResidence"
+                  placeholder="Enter country">
+              </div>
+
+              <div class="form-group">
+                <label>City <span>*</span></label>
+                <input
+                  type="text"
+                  name="city"
+                  [(ngModel)]="application.city"
+                  placeholder="Enter city">
+              </div>
+
+              <div class="form-group">
+                <label>Phone Number <span>*</span></label>
+                <input
+                  type="tel"
+                  name="phoneNumber"
+                  [(ngModel)]="application.phoneNumber"
+                  placeholder="Enter phone number">
+              </div>
+
+              <div class="form-group">
+                <label>Email Address <span>*</span></label>
+                <input
+                  type="email"
+                  name="emailAddress"
+                  [(ngModel)]="application.emailAddress"
+                  placeholder="Enter email address">
+              </div>
+
+              <div class="form-group full-width">
+                <label>Home Address (Optional)</label>
+                <textarea
+                  name="homeAddress"
+                  [(ngModel)]="application.homeAddress"
+                  placeholder="Enter home address"></textarea>
+              </div>
+
+              <div class="form-group full-width">
+                <label>Recent Player Photograph (Optional)</label>
+                <input
+                  type="file"
+                  accept="image/*"
+                  (change)="selectFile($event, 'profilePhoto')">
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- STEP 2: GUARDIAN INFORMATION -->
+        @if (currentStep() === 2 && isMinor) {
+          <div class="form-step">
+            <div class="step-title">
+              <span>STEP 02</span>
+              <h3>Parent / Guardian Information</h3>
+              <p>
+                Since the applicant is under 18, a parent or legal guardian
+                must provide their details and consent.
+              </p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Parent / Guardian Full Name <span>*</span></label>
+                <input
+                  type="text"
+                  name="guardianFullName"
+                  [(ngModel)]="application.guardianFullName"
+                  placeholder="Enter full name">
+              </div>
+
+              <div class="form-group">
+                <label>Relationship to Player <span>*</span></label>
+                <select
+                  name="guardianRelationship"
+                  [(ngModel)]="application.guardianRelationship">
+                  <option value="">Select relationship</option>
+                  <option value="Father">Father</option>
+                  <option value="Mother">Mother</option>
+                  <option value="Legal Guardian">Legal Guardian</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Guardian Phone Number <span>*</span></label>
+                <input
+                  type="tel"
+                  name="guardianPhoneNumber"
+                  [(ngModel)]="application.guardianPhoneNumber"
+                  placeholder="Enter phone number">
+              </div>
+
+              <div class="form-group">
+                <label>Guardian Email Address (Optional)</label>
+                <input
+                  type="email"
+                  name="guardianEmailAddress"
+                  [(ngModel)]="application.guardianEmailAddress"
+                  placeholder="Enter email address">
+              </div>
+
+              <div class="form-group full-width">
+                <label>Emergency Contact Number <span>*</span></label>
+                <input
+                  type="tel"
+                  name="emergencyContactNumber"
+                  [(ngModel)]="application.emergencyContactNumber"
+                  placeholder="Enter emergency contact number">
+              </div>
+
+              <div class="form-group full-width checkbox-group">
+                <label class="check-label">
+                  <input
+                    type="checkbox"
+                    name="guardianConsent"
+                    [(ngModel)]="application.guardianConsent">
+                  <span>
+                    I confirm that I am the parent or legal guardian of this
+                    applicant and give permission for them to apply to the
+                    academy. <strong>*</strong>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- STEP 3: FOOTBALL BACKGROUND -->
+        @if (currentStep() === 3) {
+          <div class="form-step">
+            <div class="step-title">
+              <span>STEP 03</span>
+              <h3>Football Background & Talent Profile</h3>
+              <p>Help us understand your football experience and background.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Preferred Playing Position <span>*</span></label>
+                <select
+                  name="preferredPosition"
+                  [(ngModel)]="application.preferredPosition">
+                  <option value="">Select position</option>
+                  <option value="Goalkeeper">Goalkeeper</option>
+                  <option value="Centre Back">Centre Back</option>
+                  <option value="Full Back">Full Back</option>
+                  <option value="Defensive Midfielder">Defensive Midfielder</option>
+                  <option value="Central Midfielder">Central Midfielder</option>
+                  <option value="Attacking Midfielder">Attacking Midfielder</option>
+                  <option value="Winger">Winger</option>
+                  <option value="Striker">Striker</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Secondary Playing Position (Optional)</label>
+                <select
+                  name="secondaryPosition"
+                  [(ngModel)]="application.secondaryPosition">
+                  <option value="">Select position</option>
+                  <option value="Goalkeeper">Goalkeeper</option>
+                  <option value="Centre Back">Centre Back</option>
+                  <option value="Full Back">Full Back</option>
+                  <option value="Defensive Midfielder">Defensive Midfielder</option>
+                  <option value="Central Midfielder">Central Midfielder</option>
+                  <option value="Attacking Midfielder">Attacking Midfielder</option>
+                  <option value="Winger">Winger</option>
+                  <option value="Striker">Striker</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Preferred Foot <span>*</span></label>
+                <select
+                  name="preferredFoot"
+                  [(ngModel)]="application.preferredFoot">
+                  <option value="">Select preferred foot</option>
+                  <option value="Right">Right</option>
+                  <option value="Left">Left</option>
+                  <option value="Both">Both</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Years of Football Experience <span>*</span></label>
+                <input
+                  type="number"
+                  min="0"
+                  name="yearsOfExperience"
+                  [(ngModel)]="application.yearsOfExperience"
+                  placeholder="e.g. 3">
+              </div>
+
+              <div class="form-group full-width">
+                <label>Current Club or Team (Optional)</label>
+                <input
+                  type="text"
+                  name="currentClub"
+                  [(ngModel)]="application.currentClub"
+                  placeholder="Enter current club or team">
+              </div>
+
+              <div class="form-group full-width">
+                <label>Previous Clubs or Academies (Optional)</label>
+                <textarea
+                  name="previousClubs"
+                  [(ngModel)]="application.previousClubs"
+                  placeholder="List previous clubs or academies"></textarea>
+              </div>
+
+              <div class="form-group full-width">
+                <label>Previous Competitions or Tournaments (Optional)</label>
+                <textarea
+                  name="previousCompetitions"
+                  [(ngModel)]="application.previousCompetitions"
+                  placeholder="Mention competitions or tournaments you have participated in"></textarea>
+              </div>
+
+              <div class="form-group full-width">
+                <label>Football Achievements (Optional)</label>
+                <textarea
+                  name="achievements"
+                  [(ngModel)]="application.achievements"
+                  placeholder="Mention any football achievements, awards, or recognition"></textarea>
+              </div>
+
+              <div class="form-group full-width">
+                <label>Football Highlight Video Link (Optional)</label>
+                <input
+                  type="url"
+                  name="highlightVideoUrl"
+                  [(ngModel)]="application.highlightVideoUrl"
+                  placeholder="https://...">
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- STEP 4: PHYSICAL INFORMATION & DOCUMENTS -->
+        @if (currentStep() === 4) {
+          <div class="form-step">
+            <div class="step-title">
+              <span>STEP 04</span>
+              <h3>Physical Information & Documents</h3>
+              <p>
+                Provide basic physical information and any available supporting
+                documents.
+              </p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Height (cm) <span>*</span></label>
+                <input
+                  type="number"
+                  min="1"
+                  name="height"
+                  [(ngModel)]="application.height"
+                  placeholder="e.g. 175">
+              </div>
+
+              <div class="form-group">
+                <label>Weight (kg) <span>*</span></label>
+                <input
+                  type="number"
+                  min="1"
+                  name="weight"
+                  [(ngModel)]="application.weight"
+                  placeholder="e.g. 68">
+              </div>
+
+              <div class="form-group full-width">
+                <label>Fitness Level <span>*</span></label>
+                <select
+                  name="fitnessLevel"
+                  [(ngModel)]="application.fitnessLevel">
+                  <option value="">Select fitness level</option>
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                  <option value="Professional">Professional</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label>Existing Injuries (Optional)</label>
+                <textarea
+                  name="existingInjuries"
+                  [(ngModel)]="application.existingInjuries"
+                  placeholder="Mention any existing injuries"></textarea>
+              </div>
+
+              <div class="form-group full-width">
+                <label>Birth Certificate or Proof of Age (Optional)</label>
+                <input
+                  type="file"
+                  accept=".pdf,image/*"
+                  (change)="selectFile($event, 'proofOfAge')">
+              </div>
+
+              <div class="form-group full-width">
+                <label>Identification Document (Optional)</label>
+                <input
+                  type="file"
+                  accept=".pdf,image/*"
+                  (change)="selectFile($event, 'identificationDocument')">
+              </div>
+
+              <div class="form-group full-width">
+                <label>Football CV (Optional)</label>
+                <input
+                  type="file"
+                  accept=".pdf,.doc,.docx"
+                  (change)="selectFile($event, 'footballCV')">
+              </div>
+
+              <div class="form-group full-width">
+                <label>Certificates or Awards (Optional)</label>
+                <input
+                  type="file"
+                  accept=".pdf,image/*"
+                  (change)="selectFile($event, 'certificates')">
+              </div>
+
+              <div class="form-group full-width">
+                <label>Previous Club Recommendation Letter (Optional)</label>
+                <input
+                  type="file"
+                  accept=".pdf,image/*"
+                  (change)="selectFile($event, 'recommendationLetter')">
+              </div>
+
+              <div class="form-group full-width">
+                <label>Medical Fitness Certificate (Optional)</label>
+                <input
+                  type="file"
+                  accept=".pdf,image/*"
+                  (change)="selectFile($event, 'medicalCertificate')">
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- STEP 5: REVIEW & CONSENT -->
+        @if (currentStep() === 5) {
+          <div class="form-step">
+            <div class="step-title">
+              <span>STEP 05</span>
+              <h3>Review & Submit</h3>
+              <p>Review your details and confirm the declarations below.</p>
+            </div>
+
+            <div class="review-section">
+              <div class="review-heading">
+                <h4>Player Information</h4>
+                <button type="button" (click)="goToStep(1)">Edit</button>
+              </div>
+
+              <div class="review-grid">
+                <p><strong>Full Name:</strong> {{ application.fullName }}</p>
+                <p><strong>Date of Birth:</strong> {{ application.dateOfBirth }}</p>
+                <p><strong>Gender:</strong> {{ application.gender }}</p>
+                <p><strong>Nationality:</strong> {{ application.nationality }}</p>
+                <p><strong>Country:</strong> {{ application.countryOfResidence }}</p>
+                <p><strong>City:</strong> {{ application.city }}</p>
+                <p><strong>Phone:</strong> {{ application.phoneNumber }}</p>
+                <p><strong>Email:</strong> {{ application.emailAddress }}</p>
+              </div>
+            </div>
+
+            @if (isMinor) {
+              <div class="review-section">
+                <div class="review-heading">
+                  <h4>Parent / Guardian Information</h4>
+                  <button type="button" (click)="goToStep(2)">Edit</button>
+                </div>
+
+                <div class="review-grid">
+                  <p><strong>Guardian:</strong> {{ application.guardianFullName }}</p>
+                  <p><strong>Relationship:</strong> {{ application.guardianRelationship }}</p>
+                  <p><strong>Guardian Phone:</strong> {{ application.guardianPhoneNumber }}</p>
+                  <p><strong>Emergency Contact:</strong> {{ application.emergencyContactNumber }}</p>
+                </div>
+              </div>
+            }
+
+            <div class="review-section">
+              <div class="review-heading">
+                <h4>Football Background</h4>
+                <button type="button" (click)="goToStep(3)">Edit</button>
+              </div>
+
+              <div class="review-grid">
+                <p><strong>Preferred Position:</strong> {{ application.preferredPosition }}</p>
+                <p><strong>Secondary Position:</strong> {{ application.secondaryPosition || 'Not provided' }}</p>
+                <p><strong>Preferred Foot:</strong> {{ application.preferredFoot }}</p>
+                <p><strong>Current Club:</strong> {{ application.currentClub || 'Not provided' }}</p>
+                <p><strong>Previous Clubs:</strong> {{ application.previousClubs || 'Not provided' }}</p>
+                <p><strong>Experience:</strong> {{ application.yearsOfExperience }} years</p>
+                <p><strong>Achievements:</strong> {{ application.achievements || 'Not provided' }}</p>
+                <p><strong>Highlight Video:</strong> {{ application.highlightVideoUrl || 'Not provided' }}</p>
+              </div>
+            </div>
+
+            <div class="review-section">
+              <div class="review-heading">
+                <h4>Physical Information & Documents</h4>
+                <button type="button" (click)="goToStep(4)">Edit</button>
+              </div>
+
+              <div class="review-grid">
+                <p><strong>Height:</strong> {{ application.height }} cm</p>
+                <p><strong>Weight:</strong> {{ application.weight }} kg</p>
+                <p><strong>Fitness Level:</strong> {{ application.fitnessLevel }}</p>
+                <p><strong>Injuries:</strong> {{ application.existingInjuries || 'Not provided' }}</p>
+              </div>
+
+              <div class="file-review">
+                @for (file of selectedFiles | keyvalue; track file.key) {
+                  @if (file.value) {
+                    <p><strong>{{ file.key }}:</strong> {{ file.value.name }}</p>
+                  }
+                }
+              </div>
+            </div>
+
+            <div class="consent-section">
+              <h4>Declarations & Consent</h4>
+
+              <label class="check-label">
+                <input
+                  type="checkbox"
+                  name="informationAccuracy"
+                  [(ngModel)]="application.informationAccuracy">
+                <span>
+                  I confirm that the information provided in this application
+                  is accurate and complete. <strong>*</strong>
+                </span>
+              </label>
+
+              <label class="check-label">
+                <input
+                  type="checkbox"
+                  name="academyRulesAgreement"
+                  [(ngModel)]="application.academyRulesAgreement">
+                <span>
+                  I agree to follow the academy's rules, policies, and code of
+                  conduct. <strong>*</strong>
+                </span>
+              </label>
+
+              <label class="check-label">
+                <input
+                  type="checkbox"
+                  name="contactPermission"
+                  [(ngModel)]="application.contactPermission">
+                <span>
+                  I give the academy permission to contact me regarding this
+                  application. <strong>*</strong>
+                </span>
+              </label>
+
+              <label class="check-label">
+                <input
+                  type="checkbox"
+                  name="privacyPolicyAgreement"
+                  [(ngModel)]="application.privacyPolicyAgreement">
+                <span>
+                  I have read and agree to the academy's privacy policy and the
+                  handling of my application information. <strong>*</strong>
+                </span>
+              </label>
+
+              <label class="check-label optional-consent">
+                <input
+                  type="checkbox"
+                  name="photographyConsent"
+                  [(ngModel)]="application.photographyConsent">
+                <span>
+                  I give permission for my photograph or video to be used for
+                  academy promotional purposes. (Optional)
+                </span>
+              </label>
+            </div>
+          </div>
+        }
+
+        <!-- NAVIGATION -->
+        <div class="form-navigation">
+          @if (currentStep() > 1) {
+            <button
+              type="button"
+              class="previous-button"
+              (click)="previousStep()">
+              ← Previous
+            </button>
+          } @else {
+            <span></span>
+          }
+
+          @if (currentStep() < totalSteps) {
+            <button
+              type="button"
+              class="next-button"
+              (click)="nextStep()">
+              <span class="ball-badge" aria-hidden="true">⚽</span>
+              Continue
+              <span aria-hidden="true">→</span>
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="next-button submit-button"
+              (click)="submitApplication()">
+              <span class="ball-badge" aria-hidden="true">⚽</span>
+              Submit Application
+              <span aria-hidden="true">→</span>
+            </button>
+          }
+        </div>
+
+        <p class="required-note">Fields marked with * are required.</p>
+      </div>
+    } @else {
+      <div class="success-panel">
+        <div class="success-icon">✓</div>
+        <span class="section-label">APPLICATION COMPLETED</span>
+        <h3>Thank You, {{ application.fullName }}!</h3>
+        <p>
+          Your application has been completed in this demonstration.
+          The online application system is not yet connected to the backend,
+          so your information has not been stored or sent to the academy.
+        </p>
+      </div>
+    }
+  </section>
+
+</section>

@@ -64,6 +64,8 @@
 .hero-copy h1 span { display: block; color: var(--sg-yellow); }
 .hero-lead { color: #eef5f0; font-size: 16px; line-height: 1.75; max-width: 590px; margin: 0 0 28px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.home-page .ball-badge { background: var(--sg-green); border-color: var(--sg-green); }
+.hero-actions .btn-football-red:hover .ball-badge { transform: rotate(180deg) scale(1.06); }
 
 .hero-panel {
   background: rgba(255, 255, 255, 0.94);
@@ -226,11 +228,15 @@
 }
 
 .learn-more:hover { background: var(--sg-green); color: var(--sg-white); border-color: var(--sg-green); }
+.learn-more:hover .ball-badge { transform: rotate(25deg) scale(1.08); }
 .learn-more:hover .arrow-circle { background: var(--sg-yellow); color: var(--sg-green-dark); transform: translateX(3px); }
 
 .cta-section { background: var(--sg-white); padding: 64px 7%; }
 .cta-banner {
-  background: linear-gradient(135deg, var(--sg-green-dark) 0%, var(--sg-green) 100%);
+  background:
+    linear-gradient(108deg, rgba(14, 48, 29, 0.92) 0%, rgba(18, 59, 36, 0.72) 48%, rgba(22, 128, 60, 0.45) 100%),
+    url('/hero-football.jpg') 72% center / cover no-repeat;
+  background-color: var(--sg-green-dark);
   border-left: 6px solid var(--sg-red);
   border-radius: 16px;
   padding: 40px;

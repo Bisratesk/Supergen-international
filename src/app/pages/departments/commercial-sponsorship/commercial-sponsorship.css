@@ -1,0 +1,508 @@
+
+/* ================================
+   COMMERCIAL & SPONSORSHIP
+   ================================ */
+
+:host {
+  display: block;
+  color: #183b2b;
+  font-family: inherit;
+  overflow: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* HERO SECTION */
+
+.department-hero {
+  min-height: 560px;
+  background:
+    linear-gradient(90deg, rgba(8, 42, 27, 0.88) 0%, rgba(8, 42, 27, 0.62) 55%, rgba(8, 42, 27, 0.42) 100%),
+    url('/hero-football.jpg') 72% center / cover no-repeat;
+  background-color: #164c32;
+  display: flex;
+  align-items: center;
+}
+
+.hero-overlay {
+  width: 100%;
+  padding: 90px 8%;
+}
+
+.hero-content {
+  max-width: 760px;
+  color: #fff;
+}
+
+.department-label,
+.section-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #e5c735;
+  margin-bottom: 18px;
+}
+
+.hero-content h1 {
+  font-size: clamp(38px, 6vw, 68px);
+  line-height: 1.08;
+  font-weight: 800;
+  margin: 0 0 22px;
+}
+
+.hero-content p {
+  max-width: 650px;
+  font-size: 17px;
+  line-height: 1.8;
+  color: #e7eee9;
+  margin-bottom: 32px;
+}
+
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: #e5c735;
+  color: #183b2b;
+  text-decoration: none;
+  padding: 12px 18px 12px 24px;
+  border-radius: 40px;
+  font-weight: 800;
+  transition: 0.3s ease;
+}
+
+.hero-button:hover {
+  background: #fff;
+  transform: translateY(-3px);
+}
+
+.arrow-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #164c32;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+.ball-badge {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #16803c;
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 0.3s ease, background-color 0.25s ease;
+}
+
+/* INTRODUCTION */
+
+.intro-section {
+  padding: 85px 8%;
+  background: #fff;
+}
+
+.section-heading {
+  max-width: 780px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.section-heading .section-label {
+  color: #bd9d13;
+}
+
+.section-heading h2 {
+  color: #174b31;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.2;
+  margin: 0 0 18px;
+  font-weight: 800;
+}
+
+.section-heading p {
+  color: #64746a;
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* COMMERCIAL SERVICES */
+
+.offerings-section {
+  padding: 85px 8%;
+  background: #f4f7f4;
+}
+
+.offering-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.offering-card {
+  position: relative;
+  background: #fff;
+  border-radius: 14px;
+  padding: 32px 26px;
+  min-height: 275px;
+  border-bottom: 4px solid #e5c735;
+  box-shadow: 0 8px 25px rgba(18, 58, 37, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.offering-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 14px 30px rgba(18, 58, 37, 0.12);
+}
+
+.card-number {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #c4cfc7;
+}
+
+.card-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #eaf3ec;
+  font-size: 27px;
+  margin-bottom: 23px;
+}
+
+.offering-card h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  color: #174b31;
+  margin: 0 0 12px;
+  font-weight: 800;
+}
+
+.offering-card p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #68766d;
+  margin: 0;
+}
+
+/* ACTIVITIES */
+
+.activities-section {
+  padding: 85px 8%;
+  background: #fff;
+}
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.activity-card {
+  padding: 35px 28px;
+  border-radius: 14px;
+  background: #174b31;
+  color: #fff;
+  min-height: 235px;
+  transition: transform 0.3s ease;
+}
+
+.activity-card:hover {
+  transform: translateY(-6px);
+}
+
+.activity-icon {
+  font-size: 34px;
+  margin-bottom: 20px;
+}
+
+.activity-card h3 {
+  color: #e5c735;
+  font-size: 20px;
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+
+.activity-card p {
+  color: #e0e9e2;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* CONTACT SECTION */
+
+.contact-section {
+  padding: 90px 8%;
+  background:
+    linear-gradient(108deg, rgba(14, 48, 29, 0.92) 0%, rgba(18, 59, 36, 0.72) 48%, rgba(22, 128, 60, 0.45) 100%),
+    url('/hero-football.jpg') 72% center / cover no-repeat;
+  background-color: #103a27;
+}
+
+.contact-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 65px;
+  align-items: start;
+}
+
+.contact-info {
+  color: #fff;
+  padding-top: 25px;
+}
+
+.contact-info h2 {
+  font-size: clamp(29px, 4vw, 43px);
+  line-height: 1.2;
+  margin: 0 0 22px;
+  font-weight: 800;
+}
+
+.contact-info > p {
+  color: #d6e3d9;
+  line-height: 1.9;
+  font-size: 15px;
+  margin-bottom: 35px;
+}
+
+.contact-highlight {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-top: 25px;
+}
+
+.contact-highlight > span {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(229, 199, 53, 0.15);
+  font-size: 23px;
+}
+
+.contact-highlight h3 {
+  font-size: 16px;
+  margin: 0 0 5px;
+  color: #e5c735;
+}
+
+.contact-highlight p {
+  margin: 0;
+  color: #d6e3d9;
+  font-size: 13px;
+}
+
+/* ENQUIRY FORM */
+
+.contact-form-wrapper {
+  background: #fff;
+  padding: 38px;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.contact-form-wrapper form h3,
+.success-message h3 {
+  font-size: 25px;
+  color: #174b31;
+  margin: 0 0 10px;
+  font-weight: 800;
+}
+
+.form-description {
+  color: #77847b;
+  font-size: 14px;
+  margin: 0 0 28px;
+  line-height: 1.6;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 19px;
+}
+
+.form-group label {
+  color: #244c35;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #dce5dd;
+  border-radius: 8px;
+  background: #fbfdfb;
+  color: #244c35;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #28794c;
+  box-shadow: 0 0 0 3px rgba(40, 121, 76, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-group small {
+  color: #c43b35;
+  font-size: 12px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.submit-button {
+  width: 100%;
+  border: none;
+  border-radius: 40px;
+  padding: 15px 22px;
+  background: #e5c735;
+  color: #173f2b;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: 0.3s ease;
+}
+
+.submit-button:hover {
+  background: #174b31;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.hero-button:hover .ball-badge,
+.submit-button:hover .ball-badge {
+  transform: rotate(25deg) scale(1.08);
+}
+
+.submit-button span {
+  font-size: 20px;
+}
+
+/* SUCCESS MESSAGE */
+
+.success-message {
+  text-align: center;
+  padding: 35px 10px;
+}
+
+.success-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 22px;
+  background: #e8f4eb;
+  color: #247a45;
+  font-size: 35px;
+  font-weight: 800;
+}
+
+.success-message p {
+  color: #68766d;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 15px 0 28px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .offering-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .contact-info {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .department-hero {
+    min-height: 490px;
+  }
+
+  .hero-overlay {
+    padding: 75px 6%;
+  }
+
+  .hero-content p {
+    font-size: 15px;
+  }
+
+  .intro-section,
+  .offerings-section,
+  .activities-section,
+  .contact-section {
+    padding: 65px 6%;
+  }
+
+  .offering-grid,
+  .activity-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .offering-card {
+    min-height: auto;
+  }
+
+  .contact-form-wrapper {
+    padding: 25px 19px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

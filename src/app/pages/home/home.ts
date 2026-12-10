@@ -215,11 +215,43 @@ export class Home implements AfterViewInit, OnDestroy {
     return this.brokenImages().has(departmentName);
   }
 
-  openDepartment(department: Department): void {
-    console.log('Department clicked:', department.name);
+ 
 
-    if (department.name === 'Sportswear & Equipment') {
-      this.router.navigateByUrl('/departments/sportswear-equipment');
-    }
+
+openDepartment(department: Department): void {
+  console.log('Department clicked:', department.name);
+
+  if (department.name === 'Sportswear & Equipment') {
+    this.router.navigateByUrl('/departments/sportswear-equipment');
+    return;
   }
+
+  if (department.name === 'Friendly Games, Events & Competitions') {
+    this.router.navigateByUrl('/departments/friendly-games-events-competitions');
+    return;
+  }
+
+  if (department.name === 'International Relations') {
+    this.router.navigateByUrl('/departments/international-relations');
+    return;
+  }
+
+  if (department.name === 'Commercial & Sponsorship') {
+    this.router.navigateByUrl('/departments/commercial-sponsorship');
+    return;
+  }
+
+  if (department.name === 'Club Services') {
+    this.router.navigateByUrl('/departments/club-services');
+    return;
+  }
+
+  if (department.name === 'Academy & Scouting') {
+    this.router.navigateByUrl('/departments/academy-scouting');
+    return;
+  }
+}
+
+
+
 }

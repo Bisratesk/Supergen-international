@@ -1,0 +1,326 @@
+
+<!-- HERO SECTION -->
+<section class="department-hero">
+  <div class="hero-overlay">
+    <div class="hero-content">
+      <span class="department-label">DEPARTMENT 06 · BUSINESS & PARTNERSHIPS</span>
+
+      <h1>Commercial & Sponsorship</h1>
+
+      <p>
+        Building valuable partnerships between football clubs, brands and
+        organizations through sponsorship, marketing and commercial
+        opportunities.
+      </p>
+
+      <a href="#services" class="hero-button">
+        <span class="ball-badge" aria-hidden="true">⚽</span>
+        Explore Our Services
+        <span class="arrow-circle">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="intro-section">
+  <div class="section-heading">
+    <span class="section-label">GROWING TOGETHER</span>
+    <h2>Connecting Brands With Football Opportunities</h2>
+    <p>
+      We help create meaningful commercial relationships within the football
+      industry. Through sponsorship opportunities, brand partnerships and
+      promotional activities, we connect businesses with clubs and sporting
+      events to support growth and visibility.
+    </p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="offerings-section" id="services">
+  <div class="section-heading">
+    <span class="section-label">WHAT WE OFFER</span>
+    <h2>Our Commercial Services</h2>
+    <p>
+      Exploring commercial opportunities that connect businesses, brands,
+      football clubs and sporting events.
+    </p>
+  </div>
+
+  <div class="offering-grid">
+    <article class="offering-card">
+      <div class="card-number">01</div>
+      <div class="card-icon">🏆</div>
+      <h3>Sponsorship Packages</h3>
+      <p>
+        Developing sponsorship packages that connect brands with football
+        clubs, sporting events and valuable promotional opportunities.
+      </p>
+    </article>
+
+    <article class="offering-card">
+      <div class="card-number">02</div>
+      <div class="card-icon">🤝</div>
+      <h3>Brand Partnerships</h3>
+      <p>
+        Building partnerships between brands and football organizations
+        through shared commercial interests and collaboration.
+      </p>
+    </article>
+
+    <article class="offering-card">
+      <div class="card-number">03</div>
+      <div class="card-icon">📢</div>
+      <h3>Marketing & Promotion</h3>
+      <p>
+        Supporting marketing and promotional opportunities that help
+        communicate brands and football activities to their audiences.
+      </p>
+    </article>
+
+    <article class="offering-card">
+      <div class="card-number">04</div>
+      <div class="card-icon">📺</div>
+      <h3>Media & Visibility Opportunities</h3>
+      <p>
+        Exploring media and visibility opportunities that increase brand
+        exposure through football activities and events.
+      </p>
+    </article>
+
+    <article class="offering-card">
+      <div class="card-number">05</div>
+      <div class="card-icon">💼</div>
+      <h3>Commercial Deals for Clubs & Events</h3>
+      <p>
+        Supporting commercial opportunities and deals involving football
+        clubs, sporting events and business partners.
+      </p>
+    </article>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section class="activities-section">
+  <div class="section-heading">
+    <span class="section-label">OUR COMMERCIAL ENGAGEMENT</span>
+    <h2>Our Activities</h2>
+    <p>
+      Creating opportunities for brands and football organizations to
+      connect, collaborate and build lasting commercial relationships.
+    </p>
+  </div>
+
+  <div class="activity-grid">
+    <article class="activity-card">
+      <div class="activity-icon">👥</div>
+      <h3>Sponsor Meetings</h3>
+      <p>
+        Bringing potential sponsors and football representatives together
+        to discuss sponsorship interests and opportunities.
+      </p>
+    </article>
+
+    <article class="activity-card">
+      <div class="activity-icon">📄</div>
+      <h3>Partnership Proposals</h3>
+      <p>
+        Preparing and presenting partnership proposals to explore
+        commercial collaboration between organizations and brands.
+      </p>
+    </article>
+
+    <article class="activity-card">
+      <div class="activity-icon">🎯</div>
+      <h3>Brand Activation at Events</h3>
+      <p>
+        Supporting brand engagement and promotional activities during
+        football events and sporting occasions.
+      </p>
+    </article>
+  </div>
+</section>
+
+<!-- CONTACT / SPONSORSHIP ENQUIRY -->
+<section class="contact-section" id="contact">
+  <div class="contact-container">
+
+    <div class="contact-info">
+      <span class="section-label">LET'S WORK TOGETHER</span>
+
+      <h2>Let's Build a Successful Partnership</h2>
+
+      <p>
+        Are you a brand, company, football club or event organizer
+        interested in sponsorship or commercial collaboration?
+        Get in touch with our team and let's explore opportunities together.
+      </p>
+
+      <div class="contact-highlight">
+        <span>🤝</span>
+        <div>
+          <h3>Strategic Partnerships</h3>
+          <p>Connecting businesses with football opportunities.</p>
+        </div>
+      </div>
+
+      <div class="contact-highlight">
+        <span>📈</span>
+        <div>
+          <h3>Commercial Opportunities</h3>
+          <p>Exploring opportunities for mutual growth.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-wrapper">
+      @if (!submitted()) {
+        <form #enquiryForm="ngForm" (ngSubmit)="submitEnquiry(enquiryForm)">
+
+          <h3>Sponsorship & Partnership Enquiry</h3>
+
+          <p class="form-description">
+            Tell us about your organization and the opportunity you would
+            like to discuss.
+          </p>
+
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              ngModel
+              required
+              placeholder="Enter your full name"
+              #fullName="ngModel"
+            />
+
+            @if (fullName.invalid && fullName.touched) {
+              <small>Please enter your full name.</small>
+            }
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                ngModel
+                required
+                email
+                placeholder="Enter your email"
+                #email="ngModel"
+              />
+
+              @if (email.invalid && email.touched) {
+                <small>Please enter a valid email.</small>
+              }
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                ngModel
+                placeholder="Enter phone number"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="organization">Company / Organization *</label>
+            <input
+              type="text"
+              id="organization"
+              name="organization"
+              ngModel
+              required
+              placeholder="Enter your company or organization"
+              #organization="ngModel"
+            />
+
+            @if (organization.invalid && organization.touched) {
+              <small>Please enter your organization.</small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="enquiryType">Enquiry Type *</label>
+
+            <select
+              id="enquiryType"
+              name="enquiryType"
+              ngModel
+              required
+              #enquiryType="ngModel"
+            >
+              <option value="" disabled selected>Select enquiry type</option>
+              <option value="Sponsorship Packages">Sponsorship Packages</option>
+              <option value="Brand Partnerships">Brand Partnerships</option>
+              <option value="Marketing and Promotion">Marketing and Promotion</option>
+              <option value="Media and Visibility">Media and Visibility Opportunities</option>
+              <option value="Commercial Deals">Commercial Deals for Clubs and Events</option>
+              <option value="Other">Other</option>
+            </select>
+
+            @if (enquiryType.invalid && enquiryType.touched) {
+              <small>Please select an enquiry type.</small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your Message *</label>
+
+            <textarea
+              id="message"
+              name="message"
+              ngModel
+              required
+              rows="5"
+              placeholder="Tell us about your sponsorship or partnership idea..."
+              #message="ngModel"
+            ></textarea>
+
+            @if (message.invalid && message.touched) {
+              <small>Please enter your message.</small>
+            }
+          </div>
+
+          <button type="submit" class="submit-button">
+            <span class="ball-badge" aria-hidden="true">⚽</span>
+            Send Enquiry
+            <span>→</span>
+          </button>
+
+        </form>
+      } @else {
+        <div class="success-message">
+          <div class="success-icon">✓</div>
+
+          <h3>Thank You for Your Interest!</h3>
+
+          <p>
+            Your enquiry has been submitted in this demonstration.
+            We look forward to exploring commercial and sponsorship
+            opportunities with you once the enquiry system is connected.
+          </p>
+
+          <button
+            type="button"
+            class="submit-button"
+            (click)="submitted.set(false)"
+          >
+            <span class="ball-badge" aria-hidden="true">⚽</span>
+            Send Another Enquiry
+          </button>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

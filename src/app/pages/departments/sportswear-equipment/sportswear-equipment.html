@@ -10,7 +10,10 @@
         Quality sportswear and football equipment for clubs,
         teams, academies and athletes.
       </p>
-      <a href="#products" class="hero-button">Explore Products</a>
+      <a href="#products" class="hero-button">
+        <span class="ball-badge" aria-hidden="true">⚽</span>
+        Explore Products
+      </a>
     </div>
   </section>
 
@@ -301,6 +304,7 @@
                 class="buy-button submit-button"
                 [disabled]="selectedItems().length === 0"
                 (click)="continueToEnquiry()">
+                <span class="ball-badge" aria-hidden="true">⚽</span>
                 Continue →
               </button>
 
@@ -431,6 +435,7 @@
                 type="submit"
                 class="buy-button submit-button"
                 [disabled]="isSubmitting()">
+                <span class="ball-badge" aria-hidden="true">⚽</span>
 
                 @if (isSubmitting()) {
                   Submitting...
@@ -469,6 +474,7 @@
               type="button"
               class="buy-button"
               (click)="closeEnquiry()">
+              <span class="ball-badge" aria-hidden="true">⚽</span>
               Close
             </button>
 
