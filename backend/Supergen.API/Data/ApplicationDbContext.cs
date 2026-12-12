@@ -24,6 +24,15 @@ namespace Supergen.API.Data
 
         public DbSet<Scholarship> Scholarships => Set<Scholarship>();
 
+        public DbSet<InternationalPartner> InternationalPartners => Set<InternationalPartner>();
+
+        public DbSet<Competition> Competitions { get; set; }
+public DbSet<Team> Teams { get; set; }
+public DbSet<CompetitionTeam> CompetitionTeams { get; set; }
+public DbSet<Match> Matches { get; set; }
+public DbSet<Order> Orders { get; set; }
+public DbSet<OrderItem> OrderItems { get; set; }
+
         public DbSet<Kit> Kits => Set<Kit>();
 public DbSet<KitCategory> KitCategories => Set<KitCategory>();
 
@@ -62,6 +71,74 @@ modelBuilder.Entity<Kit>()
 modelBuilder.Entity<KitCategory>()
     .HasIndex(c => c.Name)
     .IsUnique();
+
+modelBuilder.Entity<InternationalPartner>()
+    .HasIndex(p => new { p.OrganizationName, p.Country })
+    .IsUnique();
+
+
+// Competition and Team relationship
+modelBuilder.Entity<CompetitionTeam>()
+    .HasKey(ct => new { ct.CompetitionId, ct.TeamId });
+
+modelBuilder.Entity<CompetitionTeam>()
+    .HasOne(ct => ct.Competition)
+    .WithMany(c => c.CompetitionTeams)
+    .HasForeignKey(ct => ct.CompetitionId)
+    .OnDelete(DeleteBehavior.Cascade);
+
+modelBuilder.Entity<CompetitionTeam>()
+    .HasOne(ct => ct.Team)
+    .WithMany(t => t.CompetitionTeams)
+    .HasForeignKey(ct => ct.TeamId)
+    .OnDelete(DeleteBehavior.Restrict);
+
+// Match and Competition relationship
+modelBuilder.Entity<Match>()
+    .HasOne(m => m.Competition)
+    .WithMany(c => c.Matches)
+    .HasForeignKey(m => m.CompetitionId)
+    .OnDelete(DeleteBehavior.Restrict);
+
+// Match and Home Team relationship
+modelBuilder.Entity<Match>()
+    .HasOne(m => m.HomeTeam)
+    .WithMany()
+    .HasForeignKey(m => m.HomeTeamId)
+    .OnDelete(DeleteBehavior.Restrict);
+
+// Match and Away Team relationship
+modelBuilder.Entity<Match>()
+    .HasOne(m => m.AwayTeam)
+    .WithMany()
+    .HasForeignKey(m => m.AwayTeamId)
+    .OnDelete(DeleteBehavior.Restrict);
+    // Order configuration
+modelBuilder.Entity<Order>()
+    .Property(o => o.TotalAmount)
+    .HasPrecision(18, 2);
+
+modelBuilder.Entity<Order>()
+    .HasMany(o => o.Items)
+    .WithOne(i => i.Order)
+    .HasForeignKey(i => i.OrderId)
+    .OnDelete(DeleteBehavior.Cascade);
+
+// Order item configuration
+modelBuilder.Entity<OrderItem>()
+    .Property(i => i.UnitPrice)
+    .HasPrecision(18, 2);
+
+modelBuilder.Entity<OrderItem>()
+    .Property(i => i.Subtotal)
+    .HasPrecision(18, 2);
+
+modelBuilder.Entity<OrderItem>()
+    .HasOne(i => i.Kit)
+    .WithMany()
+    .HasForeignKey(i => i.KitId)
+    .OnDelete(DeleteBehavior.Restrict);
+
         }
     }
 }
